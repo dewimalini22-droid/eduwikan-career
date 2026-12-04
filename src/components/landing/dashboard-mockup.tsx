@@ -71,8 +71,8 @@ export function DashboardMockup({ detailed = false }: { detailed?: boolean }) {
                 ["Bank Nusantara", "Rab, 14:00"],
               ].map(([c, t]) => (
                 <div key={c} className="flex items-center justify-between border-t border-navy-100/50 py-1 text-[10px] first:border-0">
-                  <span className="text-slate-600">{c}</span>
-                  <span className="rounded bg-yellow-50 px-1.5 font-semibold text-[#8a6a00]">{t}</span>
+                  <span className="truncate text-slate-600">{c}</span>
+                  <span className="whitespace-nowrap rounded bg-yellow-50 px-1.5 font-semibold text-[#8a6a00]">{t}</span>
                 </div>
               ))}
             </div>

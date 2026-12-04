@@ -42,3 +42,11 @@ body {
 .prose-eduwikan ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
 .prose-eduwikan li { margin: 0.25rem 0; line-height: 1.7; }
 .prose-eduwikan strong { color: var(--color-navy); }
+
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
