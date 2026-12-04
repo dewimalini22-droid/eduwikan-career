@@ -3,7 +3,7 @@
 import type { User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { createClient } from "@/lib/supabase/client";
-import type { Product, ProductAccess, ProductSlug, Profile, Role } from "@/lib/types";
+import type { Category, Product, ProductAccess, ProductSlug, Profile, Role } from "@/lib/types";
 
 type MemberState = {
   user: User;
@@ -11,6 +11,8 @@ type MemberState = {
   role: Role;
   products: Product[];
   accessRows: ProductAccess[];
+  /** bagian-bagian produk Excel & Accounting (buat menu samping) */
+  sections: Category[];
   /** akses aktif per produk */
   access: Record<ProductSlug, boolean>;
   /** akses produk Career (fitur karier lama) */
@@ -44,11 +46,12 @@ export function useMemberLoader() {
       return;
     }
     const uid = auth.user.id;
-    const [p, r, a, prods] = await Promise.all([
+    const [p, r, a, prods, secs] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", uid).maybeSingle(),
       supabase.from("product_access").select("*").eq("user_id", uid),
       supabase.from("products").select("*").order("sort_order"),
+      supabase.from("material_categories").select("*").in("product", ["excel", "accounting"]).order("sort_order"),
     ]);
     if (p.error) setError(p.error.message);
     const role = (r.data?.role as Role) ?? "member";
@@ -60,6 +63,7 @@ export function useMemberLoader() {
       role,
       products: (prods.data ?? []) as Product[],
       accessRows,
+      sections: (secs.data ?? []) as Category[],
       access,
       hasAccess: access.career,
     });

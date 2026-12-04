@@ -78,6 +78,7 @@ export const FILE_TYPE_LABEL: Record<string, string> = {
   xlsx: "XLSX",
   gdocs: "Google Docs",
   link: "Link",
+  video: "Video",
 };
 
 export const LANGUAGE_LABEL: Record<string, string> = { id: "Indonesia", en: "English", "id-en": "ID + EN" };
@@ -100,14 +101,14 @@ export const PRODUCT_META: Record<ProductSlug, { short: string; href: string; em
     href: "/dashboard/excel",
     emoji: "📊",
     accent: "bg-emerald-500",
-    points: ["Modul step-by-step dari dasar", "Studi kasus kerjaan admin beneran", "Tips shortcut biar kerja makin cepet", "File latihan + akses selamanya"],
+    points: ["Modul Excel & Modul Admin", "Video Excel rumus dari 0", "Video pembahasan tes Excel admin", "Template Admin siap pakai", "Ikut sertifikat tes Excel"],
   },
   accounting: {
     short: "Accounting",
     href: "/dashboard/accounting",
     emoji: "🧾",
     accent: "bg-sky-500",
-    points: ["Template jurnal sampai laporan keuangan", "Rumus udah jadi, tinggal isi", "Panduan akuntansi bahasa santai", "Update template gratis selamanya"],
+    points: ["Modul akuntansi jasa, dagang & manufaktur", "Analisis latihan jurnal + pembahasan", "Template laporan keuangan & UMKM", "Rumus udah jadi, tinggal isi"],
   },
   career: {
     short: "Career",

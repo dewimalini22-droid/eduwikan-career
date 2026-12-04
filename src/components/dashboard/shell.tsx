@@ -36,6 +36,7 @@ import { REMEMBER_KEY, SESSION_MARK_KEY } from "@/lib/session-flags";
 import { createClient } from "@/lib/supabase/client";
 import type { ProductSlug } from "@/lib/types";
 import { initials } from "@/lib/utils";
+import { sectionIcon } from "@/lib/sections";
 import { MemberProvider, useMemberLoader } from "./member-context";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; sub?: boolean; product?: ProductSlug; heading?: string };
@@ -104,7 +105,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   const name = state.profile?.full_name || state.user.email || "Member";
-  const isActive = (href: string) => (href === "/dashboard" ? pathname === href : pathname === href || (pathname.startsWith(href + "/") && !NAV.some((n) => n.href !== href && n.href.startsWith(href + "/") && pathname.startsWith(n.href))));
+  // bagian-bagian Excel & Accounting diambil dari database, muncul sebagai sub-menu
+  const nav: NavItem[] = NAV.flatMap((item) => {
+    if (!item.heading || (item.product !== "excel" && item.product !== "accounting")) return [item];
+    const subs = state.sections
+      .filter((c) => c.product === item.product)
+      .map((c) => ({ href: `${item.href}/${c.slug}`, label: c.name, icon: sectionIcon(c), sub: true, product: item.product }));
+    return [{ ...item, label: "Ringkasan" }, ...subs];
+  });
+  const isActive = (href: string) => (href === "/dashboard" ? pathname === href : pathname === href || (pathname.startsWith(href + "/") && !nav.some((n) => n.href !== href && n.href.startsWith(href + "/") && pathname.startsWith(n.href))));
 
   const sidebar = (
     <div className="flex h-full flex-col bg-navy text-white">
@@ -115,7 +124,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </button>
       </div>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
-        {NAV.map((item) => {
+        {nav.map((item) => {
           const active = isActive(item.href);
           const locked = item.product ? !state.access[item.product] : false;
           return (

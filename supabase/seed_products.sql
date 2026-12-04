@@ -2,13 +2,14 @@
 -- EDUWIKAN — konten awal produk Excel & Accounting
 -- Jalankan SETELAH migrasi 20261205000000_products.sql. Aman dijalankan ulang.
 -- File template (XLSX) diunggah lewat Admin > Materi.
+-- Bagian-bagian lengkap (video, sertifikat, latihan) ada di migrasi 20261207000000_product_sections.sql.
 -- =====================================================================
 
 insert into public.material_categories (slug, name, description, kind, icon, sort_order, product) values
-  ('excel-modul', 'Modul Excel dari 0', 'Belajar Excel pelan-pelan, dari kenalan sama sel sampai bikin laporan.', 'learning', 'GraduationCap', 10, 'excel'),
-  ('excel-file', 'File Latihan & Template Excel', 'File latihan dan template kerja admin yang tinggal dipakai.', 'document', 'FileSpreadsheet', 11, 'excel'),
-  ('accounting-modul', 'Panduan Keuangan & Akuntansi', 'Dasar-dasar pencatatan keuangan yang gampang dipahami.', 'learning', 'GraduationCap', 20, 'accounting'),
-  ('accounting-template', 'Template Keuangan & Bisnis', 'Template jurnal sampai laporan keuangan yang udah otomatis.', 'document', 'FileSpreadsheet', 21, 'accounting')
+  ('excel-modul', 'Modul Excel', 'Belajar Excel pelan-pelan, dari kenalan sama sel sampai Pivot Table.', 'learning', 'GraduationCap', 10, 'excel'),
+  ('excel-file', 'Template Admin', 'Template kerja admin yang tinggal dipakai.', 'document', 'FileSpreadsheet', 11, 'excel'),
+  ('akuntansi-jasa', 'Modul Akuntansi Jasa', 'Siklus akuntansi perusahaan jasa dari jurnal sampai laporan.', 'learning', 'GraduationCap', 20, 'accounting'),
+  ('accounting-template', 'Template Laporan Keuangan & UMKM', 'Template jurnal sampai laporan keuangan yang udah otomatis.', 'document', 'FileSpreadsheet', 21, 'accounting')
 on conflict (slug) do nothing;
 
 insert into public.career_documents (category_id, title, description, file_type, language, sort_order)
@@ -54,19 +55,19 @@ from (values
    'Gabungin semua rumus buat rekap absensi dan laporan bulanan.',
    E'## Kasusnya\nKamu admin kantor dan diminta bikin rekap absensi 20 karyawan sebulan.\n\n## Yang dipakai\n- `COUNTIF` buat ngitung hadir, izin, sakit.\n- `IF` buat kasih status "Perlu dicek" kalau absen lebih dari 3 hari.\n- **Conditional Formatting** biar yang bermasalah langsung kelihatan merah.\n- **Pivot Table** buat rekap per divisi.\n\n## Contoh rumus\n`=COUNTIF(C2:AF2; "H")` buat total hadir.\n\n## Latihan\nPakai template **Rekap Absensi Karyawan**, terus isi datanya sendiri.',
    10, 6),
-  ('accounting-modul', 'akuntansi-1-dasar', 'Dasar Pencatatan Keuangan Usaha',
+  ('akuntansi-jasa', 'akuntansi-1-dasar', 'Dasar Pencatatan Keuangan Usaha',
    'Kenapa uang usaha dan uang pribadi wajib dipisah, plus istilah-istilah dasar.',
    E'## Aturan nomor satu\nPisahin uang usaha sama uang pribadi. Kalau kecampur, kamu nggak bakal tahu usahamu untung atau rugi.\n\n## Istilah dasar\n- **Aset**: yang kamu punya (kas, stok, peralatan).\n- **Kewajiban**: utang.\n- **Modal**: uang pemilik yang ditanam di usaha.\n- **Pendapatan**: uang masuk dari jualan.\n- **Beban**: biaya buat jalanin usaha.\n\n## Rumus sakti\n`Aset = Kewajiban + Modal`\n\nKalau neraca kamu nggak balance, berarti ada yang salah catat.',
    6, 1),
-  ('accounting-modul', 'akuntansi-2-jurnal', 'Cara Isi Jurnal Umum (Debit & Kredit)',
+  ('akuntansi-jasa', 'akuntansi-2-jurnal', 'Cara Isi Jurnal Umum (Debit & Kredit)',
    'Debit-kredit dijelasin pakai contoh transaksi sehari-hari.',
    E'## Debit dan kredit itu apa?\nTiap transaksi dicatat di dua sisi: **debit** dan **kredit**. Totalnya harus sama.\n\n## Contekan cepat\n- Aset dan beban **bertambah di debit**.\n- Kewajiban, modal, dan pendapatan **bertambah di kredit**.\n\n## Contoh\nJualan tunai Rp500.000:\n- Debit **Kas** 500.000\n- Kredit **Pendapatan** 500.000\n\nBayar listrik Rp200.000:\n- Debit **Beban Listrik** 200.000\n- Kredit **Kas** 200.000\n\n## Pakai template\nDi **Template Jurnal Umum Otomatis**, kamu cukup pilih akun dari dropdown dan isi nominal. Buku besarnya keisi sendiri.',
    8, 2),
-  ('accounting-modul', 'akuntansi-3-laporan', 'Baca Laporan Laba Rugi & Neraca',
+  ('akuntansi-jasa', 'akuntansi-3-laporan', 'Baca Laporan Laba Rugi & Neraca',
    'Biar kamu ngerti kondisi usaha cuma dari 2 laporan.',
    E'## Laporan Laba Rugi\nNunjukin untung atau rugi dalam satu periode.\n\n`Laba = Pendapatan - Beban`\n\n## Neraca\nFoto kondisi usaha di satu tanggal: punya apa aja, utangnya berapa, modalnya berapa.\n\n## Yang perlu kamu cek tiap bulan\n- Pendapatan naik atau turun?\n- Beban apa yang paling gede?\n- Kas cukup buat operasional 3 bulan ke depan?\n\nSemua angka ini otomatis muncul di template kalau jurnalnya diisi rutin.',
    7, 3),
-  ('accounting-modul', 'akuntansi-4-arus-kas', 'Ngatur Arus Kas UMKM',
+  ('akuntansi-jasa', 'akuntansi-4-arus-kas', 'Ngatur Arus Kas UMKM',
    'Untung di atas kertas tapi kok uangnya nggak ada? Ini jawabannya.',
    E'## Untung belum tentu ada uangnya\nBisa aja kamu untung, tapi uangnya masih nyangkut di piutang atau stok.\n\n## Tips biar kas sehat\n- Tagih piutang tepat waktu. Pakai **Template Invoice & Piutang**.\n- Jangan stok barang kebanyakan.\n- Sisihin dana darurat usaha minimal 3 bulan biaya operasional.\n- Gaji diri sendiri secara tetap, jangan ambil uang usaha seenaknya.\n\n## Pakai template\nIsi **Template Arus Kas UMKM** tiap minggu. Kalau saldo diprediksi minus, kamu bisa siap-siap dari jauh hari.',
    6, 4)

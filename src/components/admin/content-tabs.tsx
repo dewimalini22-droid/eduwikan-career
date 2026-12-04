@@ -273,7 +273,10 @@ export function DocumentsTab() {
               </Field>
             </div>
             <Field label="Kategori">
-              <Select value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })}>
+              <Select value={form.category_id} onChange={(e) => {
+                const isVideoCat = !!cats.find((c) => c.id === e.target.value)?.slug.includes("video");
+                setForm({ ...form, category_id: e.target.value, file_type: isVideoCat ? "video" : form.file_type === "video" ? "docx" : form.file_type });
+              }}>
                 <option value="">Tanpa kategori</option>
                 {docCats.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -305,11 +308,21 @@ export function DocumentsTab() {
               <Input type="number" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
             </Field>
             <div className="sm:col-span-2">
-              <Field label="Link template (opsional)" hint="Google Docs / Slides / Canva. Dipakai untuk tombol Open Template.">
-                <Input placeholder="https://docs.google.com/..." value={form.external_url} onChange={(e) => setForm({ ...form, external_url: e.target.value })} />
-              </Field>
+              {form.file_type === "video" ? (
+                <Field label="Link video" hint="Paling gampang: upload ke YouTube (pilih Unlisted/Tidak publik) atau Google Drive (akses: siapa saja yang punya link), lalu tempel link-nya di sini. Videonya bakal diputar langsung di web.">
+                  <Input placeholder="https://youtu.be/... atau https://drive.google.com/file/d/..." value={form.external_url} onChange={(e) => setForm({ ...form, external_url: e.target.value })} />
+                </Field>
+              ) : (
+                <Field label={form.file_type === "link" ? "Link" : "Link template (opsional)"} hint={form.file_type === "link" ? "Contoh: link Google Form tes sertifikat. Dibuka di tab baru." : "Google Docs / Slides / Canva. Dipakai untuk tombol Open Template."}>
+                  <Input placeholder="https://..." value={form.external_url} onChange={(e) => setForm({ ...form, external_url: e.target.value })} />
+                </Field>
+              )}
             </div>
-            <FilePick icon={<FileUp className="h-4 w-4" />} label="File template (DOCX, PDF, PPTX, XLSX)" accept=".docx,.pdf,.pptx,.xlsx,.doc,.ppt,.xls" file={file} onPick={setFile} current={editing !== "new" ? editing?.file_path : null} onRemoveCurrent={() => setRemoveFile(true)} removed={removeFile} />
+            <FilePick
+              icon={<FileUp className="h-4 w-4" />}
+              label={form.file_type === "video" ? "Atau upload file video (MP4, maks 50 MB)" : "File template (DOCX, PDF, PPTX, XLSX)"}
+              accept={form.file_type === "video" ? "video/mp4,video/webm,.mp4,.webm,.mov" : ".docx,.pdf,.pptx,.xlsx,.doc,.ppt,.xls"}
+              file={file} onPick={setFile} current={editing !== "new" ? editing?.file_path : null} onRemoveCurrent={() => setRemoveFile(true)} removed={removeFile} />
             <FilePick icon={<ImageUp className="h-4 w-4" />} label="Gambar preview (PNG/JPG)" accept="image/png,image/jpeg,image/webp" file={preview} onPick={setPreview} current={editing !== "new" ? editing?.preview_path : null} />
             <label className="flex items-center gap-2 text-sm text-slate-700 sm:col-span-2">
               <input type="checkbox" checked={form.is_published} onChange={(e) => setForm({ ...form, is_published: e.target.checked })} className="h-4 w-4 accent-navy" />

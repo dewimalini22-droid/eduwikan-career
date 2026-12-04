@@ -13,6 +13,7 @@ Platform belajar dengan 3 produk yang dijual terpisah: **Excel** (Belajar Excel 
    - `supabase/migrations/20261205000000_products.sql` (3 produk, akses per produk, order pembayaran)
    - `supabase/seed_products.sql` (modul & template awal Excel dan Accounting)
    - `supabase/migrations/20261206000000_affiliates.sql` (affiliate, klik, komisi, pencairan)
+   - `supabase/migrations/20261207000000_product_sections.sql` (bagian-bagian Excel & Accounting, dukungan video)
 3. **Authentication > URL Configuration**
    - Site URL: URL website kamu (mis. `https://career.eduwikan.id`, atau `http://localhost:3000` saat development)
    - Redirect URLs: tambahkan `https://DOMAIN-KAMU/auth/callback` dan `http://localhost:3000/auth/callback`
@@ -87,3 +88,9 @@ supabase/                migrasi SQL & seed
 - Member tidak bisa mengubah `is_active` atau email di profilnya (trigger).
 - Aksi admin yang butuh hak penuh (tambah/hapus/blokir user) lewat route handler server dengan secret key, setelah memeriksa role admin.
 - Halaman `/admin` dicek di proxy dan di klien; data admin tetap dilindungi RLS.
+
+## Bagian produk & video
+
+Tiap produk Excel/Accounting dibagi jadi beberapa **bagian** (tabel `material_categories` dengan `product`). Bagian otomatis muncul di menu samping dan di `/dashboard/excel/<slug>` atau `/dashboard/accounting/<slug>`. Admin bisa nambah/ganti bagian di Admin > Materi & File > Kategori.
+
+Item video: pilih Jenis File **Video**, lalu tempel link YouTube (Unlisted) / Google Drive / Vimeo, atau upload MP4 (maks 50 MB di Supabase gratis). Videonya diputar langsung di web.

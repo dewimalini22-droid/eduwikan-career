@@ -74,7 +74,7 @@ export type Category = {
   sort_order: number;
 };
 
-export type FileType = "docx" | "pdf" | "pptx" | "xlsx" | "gdocs" | "link";
+export type FileType = "docx" | "pdf" | "pptx" | "xlsx" | "gdocs" | "link" | "video";
 
 export type CareerDocument = {
   id: string;

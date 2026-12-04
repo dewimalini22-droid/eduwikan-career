@@ -15,7 +15,7 @@ import type { LearningMaterial } from "@/lib/types";
 
 export default function MaterialDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { user } = useMember();
+  const { user, sections } = useMember();
   const toast = useToast();
   const [item, setItem] = useState<LearningMaterial | null | undefined>(undefined);
   const [done, setDone] = useState(false);
@@ -47,13 +47,13 @@ export default function MaterialDetailPage() {
     setDone(!done);
   }
 
+  const backSection = item && item.product !== "career" ? sections.find((c) => c.id === item.category_id) : undefined;
+  const backHref = item && item.product !== "career" ? (backSection ? `${PRODUCT_META[item.product].href}/${backSection.slug}` : PRODUCT_META[item.product].href) : "/dashboard/materials";
+
   return (
     <div className="animate-fade-up">
-      <Link
-        href={item && item.product !== "career" ? PRODUCT_META[item.product].href : "/dashboard/materials"}
-        className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-navy"
-      >
-        <ArrowLeft className="h-4 w-4" /> Semua materi
+      <Link href={backHref} className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-navy">
+        <ArrowLeft className="h-4 w-4" /> {backSection ? backSection.name : "Semua materi"}
       </Link>
       <>
         {item === undefined ? (

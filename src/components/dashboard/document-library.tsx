@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Download, ExternalLink, FileSpreadsheet, FileText, FolderOpen, Link2, Presentation } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, FileSpreadsheet, FileText, FolderOpen, Link2, Play, PlayCircle, Presentation, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -10,11 +10,12 @@ import { Badge, Button, EmptyState, PageHeader, Spinner } from "@/components/ui/
 import { useToast } from "@/components/ui/toast";
 import { FILE_TYPE_LABEL, LANGUAGE_LABEL } from "@/lib/constants";
 import { logActivity, setCompleted, trackOpen } from "@/lib/progress";
+import { videoEmbedUrl, videoThumb } from "@/lib/sections";
 import { createClient } from "@/lib/supabase/client";
 import type { CareerDocument, Category, ProductSlug } from "@/lib/types";
 
-const TYPE_ICON = { docx: FileText, pdf: FileText, pptx: Presentation, xlsx: FileSpreadsheet, gdocs: Link2, link: Link2 };
-const TYPE_COLOR = { docx: "bg-sky-50 text-sky-700", pdf: "bg-red-50 text-red-600", pptx: "bg-orange-50 text-orange-600", xlsx: "bg-emerald-50 text-emerald-700", gdocs: "bg-navy-50 text-navy", link: "bg-navy-50 text-navy" };
+const TYPE_ICON = { docx: FileText, pdf: FileText, pptx: Presentation, xlsx: FileSpreadsheet, gdocs: Link2, link: Link2, video: PlayCircle };
+const TYPE_COLOR = { docx: "bg-sky-50 text-sky-700", pdf: "bg-red-50 text-red-600", pptx: "bg-orange-50 text-orange-600", xlsx: "bg-emerald-50 text-emerald-700", gdocs: "bg-navy-50 text-navy", link: "bg-navy-50 text-navy", video: "bg-brand-yellow/25 text-navy" };
 
 export function DocumentLibrary({ categorySlug, product = "career", embedded = false }: { categorySlug?: string; product?: ProductSlug; embedded?: boolean }) {
   const { user, can } = useMember();
@@ -25,6 +26,7 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
   const [previews, setPreviews] = useState<Record<string, string>>({});
   const [done, setDone] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState<string | null>(null);
+  const [player, setPlayer] = useState<{ doc: CareerDocument; embed?: string; src?: string } | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -81,6 +83,22 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
     logActivity(user.id, "open_template", { title: doc.title, id: doc.id });
   }
 
+  async function watch(doc: CareerDocument) {
+    const embed = videoEmbedUrl(doc.external_url);
+    if (embed) setPlayer({ doc, embed });
+    else if (doc.file_path) {
+      setBusy(doc.id + "play");
+      const { data, error } = await createClient().storage.from("materials").createSignedUrl(doc.file_path, 3600);
+      setBusy(null);
+      if (error || !data) return toast.error("Videonya gagal dibuka. " + (error?.message ?? ""));
+      setPlayer({ doc, src: data.signedUrl });
+    } else if (doc.external_url) window.open(doc.external_url, "_blank", "noopener,noreferrer");
+    else return toast.error("Videonya belum tersedia.");
+    trackOpen(user.id, "document", doc.id, doc.title);
+    logActivity(user.id, "watch_video", { title: doc.title, id: doc.id });
+    if (!done.has(doc.id)) markDone(doc, true);
+  }
+
   async function markDone(doc: CareerDocument, value: boolean) {
     const err = await setCompleted(user.id, "document", doc.id, doc.title, value);
     if (err) return toast.error(err.message);
@@ -120,11 +138,24 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
             {docs.map((d) => {
               const Icon = TYPE_ICON[d.file_type] ?? FileText;
               const available = !!d.file_path || !!d.external_url;
+              const isVideo = d.file_type === "video";
+              const linkOnly = !isVideo && !d.file_path && (d.file_type === "link" || d.file_type === "gdocs");
+              const thumb = isVideo ? videoThumb(d.external_url) : null;
               return (
                 <article key={d.id} className="flex flex-col overflow-hidden rounded-2xl border border-navy-100/70 bg-white shadow-soft">
                   <div className="relative flex aspect-[16/10] items-center justify-center bg-light">
                     {previews[d.id] ? (
                       <Image src={previews[d.id]} alt={`Preview ${d.title}`} fill className="object-cover object-top" unoptimized />
+                    ) : isVideo ? (
+                      <button type="button" onClick={() => available && watch(d)} className="group absolute inset-0 flex items-center justify-center bg-navy" aria-label={`Tonton ${d.title}`}>
+                        {thumb && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={thumb} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+                        )}
+                        <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-brand-yellow text-navy shadow-card transition group-hover:scale-110">
+                          <Play className="ml-1 h-6 w-6 fill-current" />
+                        </span>
+                      </button>
                     ) : (
                       <div className="w-2/3 rounded-lg bg-white p-4 shadow-soft">
                         <div className={`mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg ${TYPE_COLOR[d.file_type]}`}>
@@ -140,7 +171,7 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
                     )}
                     {done.has(d.id) && (
                       <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-semibold text-white">
-                        <CheckCircle2 className="h-3 w-3" /> Sudah dipakai
+                        <CheckCircle2 className="h-3 w-3" /> {isVideo ? "Sudah ditonton" : "Sudah dipakai"}
                       </span>
                     )}
                   </div>
@@ -151,7 +182,15 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
                     </div>
                     <h3 className="mt-3 font-bold text-navy-dark">{d.title}</h3>
                     <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-500">{d.description}</p>
-                    {available ? (
+                    {available && isVideo ? (
+                      <Button size="sm" variant="navy" className="mt-5" onClick={() => watch(d)} loading={busy === d.id + "play"}>
+                        <Play className="h-4 w-4" /> Tonton Video
+                      </Button>
+                    ) : available && linkOnly ? (
+                      <Button size="sm" variant="navy" className="mt-5" onClick={() => openTemplate(d)}>
+                        <ExternalLink className="h-4 w-4" /> Buka Link
+                      </Button>
+                    ) : available ? (
                       <div className="mt-5 grid grid-cols-2 gap-2">
                         <Button size="sm" variant="navy" onClick={() => download(d)} disabled={!d.file_path} loading={busy === d.id + "dl"} title={d.file_path ? "" : "Hanya tersedia sebagai link"}>
                           <Download className="h-4 w-4" /> Download
@@ -161,11 +200,11 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
                         </Button>
                       </div>
                     ) : (
-                      <p className="mt-5 rounded-lg bg-light px-3 py-2 text-center text-xs font-medium text-slate-500">File-nya lagi disiapin admin</p>
+                      <p className="mt-5 rounded-lg bg-light px-3 py-2 text-center text-xs font-medium text-slate-500">{isVideo ? "Videonya lagi disiapin admin" : linkOnly ? "Link-nya lagi disiapin admin" : "File-nya lagi disiapin admin"}</p>
                     )}
                     {available && (
                       <button onClick={() => markDone(d, !done.has(d.id))} className="mt-3 text-xs font-semibold text-slate-500 hover:text-navy">
-                        {done.has(d.id) ? "Tandai belum dipakai" : "Tandai sudah dipakai"}
+                        {done.has(d.id) ? (isVideo ? "Tandai belum ditonton" : "Tandai belum dipakai") : isVideo ? "Tandai sudah ditonton" : "Tandai sudah dipakai"}
                       </button>
                     )}
                   </div>
@@ -175,6 +214,26 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
           </div>
         )}
       </AccessGate>
+
+      {player && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-dark/80 p-4" onClick={() => setPlayer(null)} role="dialog" aria-modal="true" aria-label={player.doc.title}>
+          <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between gap-3 text-white">
+              <p className="truncate font-bold">{player.doc.title}</p>
+              <button onClick={() => setPlayer(null)} className="rounded-lg p-1.5 text-white/80 hover:bg-white/10" aria-label="Tutup video">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="aspect-video overflow-hidden rounded-2xl bg-black shadow-card">
+              {player.embed ? (
+                <iframe src={player.embed} title={player.doc.title} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+              ) : (
+                <video src={player.src} controls autoPlay controlsList="nodownload" className="h-full w-full" />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
