@@ -22,6 +22,7 @@ import {
   Calculator,
   Rocket,
   UserCircle,
+  Video,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -39,11 +40,12 @@ import { initials } from "@/lib/utils";
 import { sectionIcon } from "@/lib/sections";
 import { MemberProvider, useMemberLoader } from "./member-context";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; sub?: boolean; product?: ProductSlug; heading?: string };
+type NavItem = { href: string; label: string; icon: LucideIcon; sub?: boolean; product?: ProductSlug; heading?: string; soon?: boolean };
 
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Beranda", icon: LayoutDashboard },
   { href: "/dashboard/produk", label: "Produk & Pembelian", icon: ShoppingBag },
+  { href: "/dashboard/kelas-interaktif", label: "Kelas Interaktif", icon: Video, soon: true },
   { heading: "Excel", href: "/dashboard/excel", label: "Excel & Template Admin", icon: Sheet, product: "excel" },
   { heading: "Accounting", href: "/dashboard/accounting", label: "Laporan Keuangan", icon: Calculator, product: "accounting" },
   { heading: "Career", href: "/dashboard/career", label: "Ringkasan Karier", icon: Rocket, product: "career" },
@@ -139,6 +141,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <item.icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-brand-yellow" : ""} ${item.sub ? "h-4 w-4" : ""}`} />
               <span className="flex-1">{item.label}</span>
               {locked && !item.sub && <Lock className="h-3.5 w-3.5 text-white/35" />}
+              {item.soon && <span className="rounded-full bg-brand-yellow px-1.5 py-0.5 text-[10px] font-extrabold uppercase leading-none text-navy">Soon</span>}
             </Link>
             </div>
           );
