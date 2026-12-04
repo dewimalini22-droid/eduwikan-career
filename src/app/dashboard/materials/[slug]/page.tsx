@@ -42,7 +42,7 @@ export default function MaterialDetailPage() {
     setSaving(false);
     if (err) return toast.error(err.message);
     if (!done) {
-      toast.success("Materi ditandai selesai. Mantap!");
+      toast.success("Materi selesai. Mantap, lanjut terus!");
       logActivity(user.id, "material_done", { title: item.title });
     }
     setDone(!done);
@@ -57,7 +57,7 @@ export default function MaterialDetailPage() {
         {item === undefined ? (
           <Spinner />
         ) : item === null ? (
-          <p className="text-slate-500">Materi tidak ditemukan.</p>
+          <p className="text-slate-500">Materinya nggak ketemu.</p>
         ) : (
           <Card className="mx-auto max-w-3xl p-6 sm:p-10">
             <p className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">

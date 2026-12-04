@@ -24,8 +24,8 @@ export default function ResetPasswordPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
-    if (password.length < 8) next.password = "Password minimal 8 karakter.";
-    if (confirm !== password) next.confirm = "Konfirmasi password tidak sama.";
+    if (password.length < 8) next.password = "Password-nya minimal 8 karakter ya.";
+    if (confirm !== password) next.confirm = "Password-nya belum sama, coba cek lagi.";
     setErrors(next);
     if (Object.keys(next).length) return;
     setLoading(true);
@@ -42,10 +42,10 @@ export default function ResetPasswordPage() {
   return (
     <div className="animate-fade-up">
       <h1 className="text-3xl font-extrabold tracking-tight text-navy-dark">Buat password baru</h1>
-      <p className="mt-2 text-slate-500">Gunakan password yang kuat dan mudah kamu ingat.</p>
+      <p className="mt-2 text-slate-500">Pilih password yang kuat, tapi tetap gampang kamu ingat ya.</p>
       {hasSession === false && (
         <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Link reset tidak valid atau sudah kedaluwarsa. Silakan minta link baru dari halaman Lupa Password.
+          Link-nya udah kedaluwarsa atau nggak valid. Minta link baru lewat halaman Lupa Password ya.
         </div>
       )}
       {errors.form && <div className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{errors.form}</div>}

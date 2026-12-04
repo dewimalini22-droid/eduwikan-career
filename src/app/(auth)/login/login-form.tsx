@@ -19,23 +19,23 @@ export function LoginForm() {
   const [remember, setRemember] = useState(true);
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>(() => {
     const e = params.get("error");
-    if (e === "nonaktif") return { form: "Akun kamu sedang dinonaktifkan. Hubungi admin Eduwikan." };
-    if (e === "link") return { form: "Link verifikasi tidak valid atau sudah kedaluwarsa. Silakan coba lagi." };
+    if (e === "nonaktif") return { form: "Akunmu lagi dinonaktifkan. Coba hubungi admin Eduwikan ya." };
+    if (e === "link") return { form: "Link-nya udah kedaluwarsa atau nggak valid. Coba ulangi lagi ya." };
     return {};
   });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (params.get("verified")) toast.success("Email berhasil diverifikasi. Silakan login.");
-    if (params.get("reset")) toast.success("Password berhasil diubah. Silakan login dengan password baru.");
+    if (params.get("verified")) toast.success("Email kamu udah terverifikasi. Yuk login!");
+    if (params.get("reset")) toast.success("Password baru udah kesimpan. Login pakai password baru ya.");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
-    if (!EMAIL_RE.test(email)) next.email = "Masukkan email yang valid.";
-    if (!password) next.password = "Password wajib diisi.";
+    if (!EMAIL_RE.test(email)) next.email = "Format email-nya belum bener nih.";
+    if (!password) next.password = "Password-nya jangan lupa diisi ya.";
     setErrors(next);
     if (Object.keys(next).length) return;
 
@@ -51,7 +51,7 @@ export function LoginForm() {
     else localStorage.setItem(REMEMBER_KEY, "0");
     sessionStorage.setItem(SESSION_MARK_KEY, "1");
     await supabase.from("activity_logs").insert({ user_id: data.user.id, action: "login" });
-    toast.success("Login berhasil. Selamat datang!");
+    toast.success("Berhasil masuk. Yuk lanjut!");
     const dest = params.get("next");
     router.replace(dest && dest.startsWith("/") && !dest.startsWith("//") ? dest : "/dashboard");
     router.refresh();
@@ -59,8 +59,8 @@ export function LoginForm() {
 
   return (
     <div className="animate-fade-up">
-      <h1 className="text-3xl font-extrabold tracking-tight text-navy-dark">Selamat datang kembali</h1>
-      <p className="mt-2 text-slate-500">Login untuk melanjutkan persiapan kariermu.</p>
+      <h1 className="text-3xl font-extrabold tracking-tight text-navy-dark">Hai, welcome back!</h1>
+      <p className="mt-2 text-slate-500">Login dulu yuk, lanjutin persiapan kariermu.</p>
 
       {errors.form && <div className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{errors.form}</div>}
 
@@ -69,7 +69,7 @@ export function LoginForm() {
           <Input id="email" type="email" autoComplete="email" placeholder="nama@email.com" value={email} onChange={(e) => setEmail(e.target.value)} invalid={!!errors.email} />
         </Field>
         <Field label="Password" htmlFor="password" error={errors.password}>
-          <PasswordInput id="password" autoComplete="current-password" placeholder="Masukkan password" value={password} onChange={(e) => setPassword(e.target.value)} invalid={!!errors.password} />
+          <PasswordInput id="password" autoComplete="current-password" placeholder="Password kamu" value={password} onChange={(e) => setPassword(e.target.value)} invalid={!!errors.password} />
         </Field>
         <div className="flex items-center justify-between text-sm">
           <label className="flex cursor-pointer items-center gap-2 text-slate-600">

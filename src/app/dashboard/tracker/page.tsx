@@ -61,7 +61,7 @@ export default function TrackerPage() {
   }, [apps]);
 
   function openNew() {
-    if (!hasAccess) return toast.info("Job Tracker bisa dipakai setelah akses produk aktif.");
+    if (!hasAccess) return toast.info("Job Tracker bisa dipakai setelah aksesmu aktif ya.");
     setForm(EMPTY);
     setErrors({});
     setModal({ open: true, editing: null });
@@ -84,8 +84,8 @@ export default function TrackerPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const next: typeof errors = {};
-    if (!form.company_name.trim()) next.company_name = "Nama perusahaan wajib diisi.";
-    if (!form.position.trim()) next.position = "Posisi wajib diisi.";
+    if (!form.company_name.trim()) next.company_name = "Nama perusahaannya diisi dulu ya.";
+    if (!form.position.trim()) next.position = "Posisinya diisi dulu ya.";
     setErrors(next);
     if (Object.keys(next).length) return;
 
@@ -105,7 +105,7 @@ export default function TrackerPage() {
       : await supabase.from("job_applications").insert({ ...payload, user_id: user.id });
     setSaving(false);
     if (error) return toast.error("Gagal menyimpan: " + error.message);
-    toast.success(modal.editing ? "Lamaran diperbarui." : "Lamaran ditambahkan.");
+    toast.success(modal.editing ? "Sip, data lamaran udah diupdate." : "Sip, lamaran udah dicatat. Semoga lolos!");
     logActivity(user.id, modal.editing ? "job_update" : "job_add", { title: `${payload.position} di ${payload.company_name}` });
     setModal({ open: false, editing: null });
     load();
@@ -117,7 +117,7 @@ export default function TrackerPage() {
     const { error } = await createClient().from("job_applications").delete().eq("id", confirmDelete.id);
     setDeleting(false);
     if (error) return toast.error("Gagal menghapus: " + error.message);
-    toast.success("Lamaran dihapus.");
+    toast.success("Lamaran udah dihapus.");
     logActivity(user.id, "job_delete", { title: `${confirmDelete.position} di ${confirmDelete.company_name}` });
     setConfirmDelete(null);
     load();
@@ -132,7 +132,7 @@ export default function TrackerPage() {
       <AccessBanner />
       <PageHeader
         title="Job Application Tracker"
-        description="Catat dan pantau setiap lamaran kerja kamu di satu tempat."
+        description="Semua lamaran kerjamu, kecatat rapi di satu tempat."
         action={
           <Button onClick={openNew}>
             <Plus className="h-4 w-4" /> Tambah Lamaran
@@ -177,8 +177,8 @@ export default function TrackerPage() {
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<Briefcase className="h-6 w-6" />}
-          title={total === 0 ? "Belum ada lamaran" : "Tidak ada yang cocok"}
-          description={total === 0 ? "Mulai catat lamaran pertamamu agar prosesnya lebih terpantau." : "Coba ubah pencarian atau filter status."}
+          title={total === 0 ? "Belum ada lamaran" : "Nggak ada yang cocok"}
+          description={total === 0 ? "Catat lamaran pertamamu di sini biar gampang dipantau." : "Coba ganti kata kunci atau filter statusnya."}
           action={total === 0 ? <Button onClick={openNew}><Plus className="h-4 w-4" /> Tambah Lamaran</Button> : undefined}
         />
       ) : (
@@ -282,7 +282,7 @@ export default function TrackerPage() {
           </Field>
           <div className="sm:col-span-2">
             <Field label="Catatan">
-              <Textarea value={form.notes} onChange={set("notes")} placeholder="Contoh: kontak HR, link lowongan, hasil interview..." />
+              <Textarea value={form.notes} onChange={set("notes")} placeholder="Misalnya kontak HR, link lowongan, atau catatan habis interview..." />
             </Field>
           </div>
           <div className="flex justify-end gap-2 sm:col-span-2">
@@ -298,7 +298,7 @@ export default function TrackerPage() {
 
       <Modal open={!!confirmDelete} onClose={() => setConfirmDelete(null)} title="Hapus lamaran?">
         <p className="text-sm text-slate-600">
-          Data lamaran <b>{confirmDelete?.position}</b> di <b>{confirmDelete?.company_name}</b> akan dihapus permanen.
+          Data lamaran <b>{confirmDelete?.position}</b> di <b>{confirmDelete?.company_name}</b> bakal dihapus permanen dan nggak bisa dibalikin.
         </p>
         <div className="mt-6 flex justify-end gap-2">
           <Button variant="outline" onClick={() => setConfirmDelete(null)}>

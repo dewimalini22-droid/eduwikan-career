@@ -12,7 +12,7 @@ export default function ChecklistPage() {
   return (
     <div className="animate-fade-up">
       <AccessBanner />
-      <PageHeader title="Career Checklist" description="Centang setiap langkah persiapan. Progress tersimpan otomatis di akunmu." />
+      <PageHeader title="Career Checklist" description="Centang satu-satu, progress-nya otomatis kesimpan di akunmu." />
       <div className="mb-6 rounded-2xl bg-navy p-5 text-white">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold">Career Preparation Checklist</span>

@@ -78,7 +78,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     const supabase = createClient();
     await supabase.auth.signOut();
     localStorage.removeItem(REMEMBER_KEY);
-    toast.success("Kamu sudah logout.");
+    toast.success("Kamu udah logout. Sampai jumpa lagi!");
     router.replace("/login");
     router.refresh();
   }
@@ -86,7 +86,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   if (!state) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-light">
-        {error && error !== "unauthenticated" ? <p className="text-sm text-red-600">Gagal memuat akun: {error}</p> : <Spinner label="Menyiapkan dashboard..." />}
+        {error && error !== "unauthenticated" ? <p className="text-sm text-red-600">Gagal memuat akun: {error}</p> : <Spinner label="Lagi nyiapin dashboard kamu..." />}
       </div>
     );
   }

@@ -18,9 +18,9 @@ export function AccessBanner() {
           <Lock className="h-5 w-5" />
         </span>
         <div>
-          <p className="font-bold text-navy-dark">{expired ? "Masa akses kamu sudah berakhir" : "Akses produk belum aktif"}</p>
+          <p className="font-bold text-navy-dark">{expired ? "Masa aksesmu udah habis" : "Akses kamu belum aktif nih"}</p>
           <p className="mt-0.5 text-sm text-slate-600">
-            Akun kamu sudah terdaftar. Materi, template, dan tools akan terbuka setelah admin Eduwikan mengaktifkan akses produk untuk email ini.
+            Akunmu udah kedaftar kok. Begitu admin Eduwikan aktifin akses buat email ini, semua materi, template, dan tools langsung kebuka.
           </p>
         </div>
       </div>
@@ -39,10 +39,10 @@ export function AccessGate({ children }: { children: ReactNode }) {
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-brand-yellow">
         <Lock className="h-6 w-6" />
       </span>
-      <p className="mt-5 text-lg font-bold text-navy-dark">Konten ini khusus member aktif</p>
-      <p className="mt-2 max-w-md text-sm text-slate-500">Setelah akses produk kamu diaktifkan oleh admin, halaman ini akan langsung terbuka.</p>
+      <p className="mt-5 text-lg font-bold text-navy-dark">Bagian ini khusus member aktif</p>
+      <p className="mt-2 max-w-md text-sm text-slate-500">Tenang, begitu aksesmu diaktifin admin, halaman ini langsung kebuka.</p>
       <Link href="/dashboard/account" className={buttonClass("outline", "md", "mt-6")}>
-        Lihat Status Akses
+        Cek Status Akses
       </Link>
     </div>
   );

@@ -15,7 +15,7 @@ export default function ForgotPasswordPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!EMAIL_RE.test(email)) return setError("Masukkan email yang valid.");
+    if (!EMAIL_RE.test(email)) return setError("Format email-nya belum bener nih.");
     setError("");
     setLoading(true);
     const { error } = await createClient().auth.resetPasswordForEmail(email.trim(), {
@@ -38,13 +38,13 @@ export default function ForgotPasswordPage() {
           </span>
           <h1 className="mt-6 text-2xl font-extrabold text-navy-dark">Cek email kamu</h1>
           <p className="mt-3 text-slate-600">
-            Jika <b>{email}</b> terdaftar, kami sudah mengirim link untuk membuat password baru.
+            Kalau <b>{email}</b> terdaftar, link buat bikin password baru udah meluncur ke email kamu.
           </p>
         </div>
       ) : (
         <>
           <h1 className="text-3xl font-extrabold tracking-tight text-navy-dark">Lupa password?</h1>
-          <p className="mt-2 text-slate-500">Masukkan email akunmu, kami akan mengirim link reset password.</p>
+          <p className="mt-2 text-slate-500">Santai, masukin email akunmu aja. Nanti kami kirimin link buat bikin password baru.</p>
           <form onSubmit={onSubmit} className="mt-8 space-y-5" noValidate>
             <Field label="Email" htmlFor="email" error={error}>
               <Input id="email" type="email" autoComplete="email" placeholder="nama@email.com" value={email} onChange={(e) => setEmail(e.target.value)} invalid={!!error} />

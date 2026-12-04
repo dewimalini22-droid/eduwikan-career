@@ -89,8 +89,8 @@ export function Hero() {
               <BadgeCheck className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs text-slate-500">Status lamaran</p>
-              <p className="text-sm font-bold text-navy-dark">Lolos ke tahap interview</p>
+              <p className="text-xs text-slate-500">Kabar baik!</p>
+              <p className="text-sm font-bold text-navy-dark">Yeay, lolos ke tahap interview</p>
             </div>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function ProblemSolution() {
         <SectionHeading eyebrow="Kenapa Eduwikan Career" title="Sudah Apply Banyak Lowongan, Tapi Masih Belum Dipanggil Interview?" />
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-navy-100/70 bg-white p-7 shadow-soft">
-            <p className="text-sm font-bold text-slate-500">Masalah yang sering dialami job seekers</p>
+            <p className="text-sm font-bold text-slate-500">Pernah ngerasain ini juga?</p>
             <ul className="mt-5 space-y-3.5">
               {PROBLEMS.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-[15px] text-navy-dark">
@@ -126,16 +126,16 @@ export function ProblemSolution() {
           </div>
           <div className="relative overflow-hidden rounded-2xl bg-navy p-7 text-white shadow-card">
             <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-yellow/20 blur-2xl" />
-            <p className="text-sm font-bold text-brand-yellow">Solusinya</p>
+            <p className="text-sm font-bold text-brand-yellow">Tenang, ada solusinya</p>
             <p className="mt-4 text-2xl font-bold leading-snug">
               Eduwikan Career hadir untuk membantu kamu mempersiapkan setiap tahap perjalanan mencari kerja.
             </p>
             <ul className="mt-6 space-y-3 text-[15px] text-white/85">
               {[
-                "Template CV ATS siap edit, dua bahasa",
-                "100+ pertanyaan interview lengkap dengan contoh jawaban",
-                "Template portfolio dan cover letter profesional",
-                "Job tracker untuk memantau setiap lamaran",
+                "Template CV ATS tinggal edit, ada versi Indonesia dan Inggris",
+                "100+ pertanyaan interview plus contoh jawabannya",
+                "Template portfolio dan cover letter yang rapi",
+                "Job tracker biar nggak ada lamaran yang kelewat",
               ].map((s) => (
                 <li key={s} className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" /> {s}
@@ -155,28 +155,28 @@ const FEATURES = [
     no: "01",
     icon: FileText,
     title: "Career Document Kit",
-    desc: "Dokumen lamaran profesional yang siap kamu edit dan kirim.",
+    desc: "Tinggal edit, langsung kirim. Nggak perlu mulai dari nol.",
     items: ["CV ATS Bahasa Indonesia", "CV ATS Bahasa Inggris", "CV ATS Magang", "Cover Letter Bahasa Indonesia dan Inggris", "Body Email Lamaran Kerja", "Surat Lamaran Kerja Formal", "Template Portfolio PPTX"],
   },
   {
     no: "02",
     icon: MessageSquareText,
     title: "Interview Preparation",
-    desc: "Latihan menjawab pertanyaan interview dengan percaya diri.",
+    desc: "Biar nggak blank pas ditanya HR atau user.",
     items: ["100+ Pertanyaan dan Jawaban Wawancara Kerja", "HR Interview Questions", "User Interview Questions", "Behavioral Interview", "STAR Method", "Tips menghadapi pertanyaan sulit", "Checklist sebelum dan sesudah interview"],
   },
   {
     no: "03",
     icon: ClipboardList,
     title: "Career Management Tools",
-    desc: "Sistem rapi untuk memantau proses mencari kerja.",
+    desc: "Biar proses cari kerjamu rapi dan nggak ada yang kelewat.",
     items: ["Job Application Tracker", "Job Interview Tracker", "To Do List Keterima Kerja", "Company Research Checklist", "Career Preparation Checklist"],
   },
   {
     no: "04",
     icon: GraduationCap,
     title: "Career Development",
-    desc: "Panduan praktis untuk siap memasuki dunia kerja.",
+    desc: "Bekal praktis sebelum dan sesudah kamu keterima kerja.",
     items: ["Panduan membuat CV profesional", "Panduan membuat portfolio", "Panduan menghadapi interview", "Tips komunikasi profesional", "Persiapan memasuki dunia kerja"],
   },
 ];
@@ -187,8 +187,8 @@ export function Features() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Fitur dan Isi Produk"
-          title="Semua yang Kamu Butuhkan untuk Siap Kerja"
-          description="Empat modul utama yang saling melengkapi, dari menyiapkan dokumen sampai mengelola proses lamaran."
+          title="Semua yang Kamu Butuhin Biar Siap Kerja"
+          description="Ada 4 modul yang saling nyambung, mulai dari nyiapin CV sampai mantau lamaran yang udah kamu kirim."
         />
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {FEATURES.map((f) => (
@@ -264,7 +264,7 @@ export function HowItWorks() {
   return (
     <section id="cara-kerja" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading eyebrow="How It Works" title="Empat Langkah Menuju Siap Kerja" />
+        <SectionHeading eyebrow="How It Works" title="Cuma 4 Langkah, Kamu Siap Kerja" />
         <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="relative rounded-2xl border border-navy-100/70 bg-white p-6 shadow-soft">
@@ -296,8 +296,8 @@ export function Audience() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Tentang Kami"
-          title="Dibuat untuk Kamu yang Sedang Menyiapkan Karier"
-          description="Eduwikan adalah platform edukasi yang membantu generasi muda Indonesia meningkatkan skill dan siap bersaing di dunia kerja. Eduwikan Career merangkum semua kebutuhan persiapan kerja dalam satu tempat."
+          title="Cocok Buat Kamu yang Lagi Siap-Siap Masuk Dunia Kerja"
+          description="Eduwikan itu tempat belajar buat anak muda Indonesia yang mau upgrade skill dan siap bersaing di dunia kerja. Di Eduwikan Career, semua yang kamu butuhin buat persiapan kerja udah kami kumpulin jadi satu."
         />
         <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {audience.map((a) => (
@@ -316,21 +316,21 @@ export function Audience() {
 
 /* H. FAQ */
 export const FAQS = [
-  ["Apa itu Eduwikan Career?", "Eduwikan Career adalah platform digital persiapan karier yang berisi template dokumen lamaran, materi interview, dan tools untuk mengelola proses mencari kerja, semuanya dalam satu akun member."],
-  ["Apa saja yang akan didapatkan?", "Kamu mendapatkan Career Document Kit (CV ATS, cover letter, surat lamaran, body email, template portfolio), 100+ pertanyaan interview beserta contoh jawaban, STAR Method Guide, Job Application Tracker, checklist persiapan karier, dan panduan pengembangan karier."],
-  ["Apakah template bisa diedit?", "Bisa. Template tersedia dalam format DOCX, PPTX, PDF, atau link Google Docs sehingga mudah kamu sesuaikan dengan data dirimu."],
-  ["Apakah tersedia dalam Bahasa Indonesia dan Inggris?", "Ya. CV ATS, cover letter, dan body email tersedia dalam Bahasa Indonesia dan Bahasa Inggris."],
-  ["Bagaimana cara login?", "Daftar akun di halaman Register, verifikasi email kamu, lalu login dengan email dan password. Setelah akses produk kamu diaktifkan, seluruh materi bisa langsung dibuka."],
-  ["Apakah bisa diakses melalui HP?", "Bisa. Eduwikan Career dirancang responsif sehingga nyaman dibuka di HP, tablet, maupun laptop."],
-  ["Bagaimana jika lupa password?", "Klik \"Lupa password\" di halaman login, masukkan email kamu, lalu ikuti link reset password yang kami kirim ke email."],
-  ["Apakah akses bisa digunakan selamanya?", "Akses berlaku sesuai paket yang kamu dapatkan. Status dan masa berlaku akses bisa kamu lihat kapan saja di menu My Account."],
+  ["Apa itu Eduwikan Career?", "Eduwikan Career itu platform persiapan kerja. Isinya template dokumen lamaran, materi interview, dan tools buat ngatur proses cari kerja. Semuanya bisa kamu akses dari satu akun."],
+  ["Apa saja yang akan didapatkan?", "Banyak! Ada Career Document Kit (CV ATS, cover letter, surat lamaran, body email, template portfolio), 100+ pertanyaan interview plus contoh jawabannya, STAR Method Guide, Job Application Tracker, checklist persiapan karier, dan panduan pengembangan karier."],
+  ["Apakah template bisa diedit?", "Bisa banget. Template-nya ada dalam format DOCX, PPTX, PDF, atau link Google Docs, jadi tinggal kamu sesuaiin sama data dirimu."],
+  ["Apakah tersedia dalam Bahasa Indonesia dan Inggris?", "Ada dong. CV ATS, cover letter, dan body email tersedia dalam Bahasa Indonesia dan Bahasa Inggris."],
+  ["Bagaimana cara login?", "Daftar dulu di halaman Register, klik link verifikasi yang masuk ke email kamu, lalu login pakai email dan password. Begitu aksesmu aktif, semua materi langsung bisa dibuka."],
+  ["Apakah bisa diakses melalui HP?", "Bisa. Tampilannya enak dibuka di HP, tablet, ataupun laptop."],
+  ["Bagaimana jika lupa password?", "Santai aja. Klik \"Lupa password\" di halaman login, masukin email kamu, terus ikutin link yang kami kirim ke email buat bikin password baru."],
+  ["Apakah akses bisa digunakan selamanya?", "Masa aksesnya sesuai paket yang kamu dapat. Kamu bisa cek status dan masa berlakunya kapan aja di menu My Account."],
 ];
 
 export function Faq() {
   return (
     <section id="faq" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-3xl px-5 lg:px-8">
-        <SectionHeading eyebrow="FAQ" title="Pertanyaan yang Sering Ditanyakan" />
+        <SectionHeading eyebrow="FAQ" title="Masih Ada yang Bikin Penasaran?" />
         <div className="mt-12 space-y-3">
           {FAQS.map(([q, a]) => (
             <details key={q} className="group rounded-2xl border border-navy-100/70 bg-white px-6 py-1 shadow-soft open:bg-light/50">
@@ -375,7 +375,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-2">
           <Logo light />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">Upgrade Your Skills, Upgrade Your Career. Platform persiapan karier untuk mahasiswa, fresh graduate, dan job seekers Indonesia.</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">Upgrade Your Skills, Upgrade Your Career. Teman persiapan kariermu, dari bikin CV sampai keterima kerja.</p>
         </div>
         <div>
           <p className="text-sm font-bold text-white">Navigasi</p>

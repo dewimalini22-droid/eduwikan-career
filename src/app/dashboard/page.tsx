@@ -95,7 +95,7 @@ export default function DashboardOverview() {
       <AccessBanner />
       <div className="mb-6">
         <h1 className="text-2xl font-extrabold tracking-tight text-navy-dark sm:text-3xl">Welcome back, {firstName} 👋</h1>
-        <p className="mt-1 text-sm text-slate-500">Ayo lanjutkan persiapan kariermu hari ini.</p>
+        <p className="mt-1 text-sm text-slate-500">Yuk lanjut. Sedikit-sedikit, lama-lama siap kerja!</p>
       </div>
 
       {!stats ? (
@@ -109,7 +109,7 @@ export default function DashboardOverview() {
                 <p className="text-sm font-semibold text-white/70">Progress Career Preparation</p>
                 <p className="mt-1 text-4xl font-extrabold text-brand-yellow">{stats.progressPct}%</p>
               </div>
-              <p className="max-w-xs text-sm text-white/70">Dihitung dari materi yang selesai, pertanyaan interview yang dipelajari, dan career checklist.</p>
+              <p className="max-w-xs text-sm text-white/70">Dihitung dari materi yang udah selesai, pertanyaan interview yang udah dipelajari, dan career checklist.</p>
             </div>
             <div className="relative mt-5 h-2.5 rounded-full bg-white/15">
               <div className="h-2.5 rounded-full bg-brand-yellow transition-all" style={{ width: `${stats.progressPct}%` }} />
@@ -134,9 +134,9 @@ export default function DashboardOverview() {
               {stats.recent.length === 0 ? (
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   {[
-                    { href: "/dashboard/documents/cv-ats", icon: FileText, label: "Mulai dari CV ATS" },
+                    { href: "/dashboard/documents/cv-ats", icon: FileText, label: "Mulai dari bikin CV ATS" },
                     { href: "/dashboard/interview/questions", icon: MessageSquareText, label: "Latihan pertanyaan interview" },
-                    { href: "/dashboard/checklist", icon: ListChecks, label: "Isi career checklist" },
+                    { href: "/dashboard/checklist", icon: ListChecks, label: "Isi career checklist kamu" },
                   ].map((s) => (
                     <Link key={s.href} href={s.href} className="group rounded-xl border border-navy-100/70 p-4 transition hover:border-navy hover:bg-light">
                       <s.icon className="h-5 w-5 text-navy" />
@@ -173,7 +173,7 @@ export default function DashboardOverview() {
                 </Link>
               </div>
               {stats.upcoming.length === 0 ? (
-                <p className="mt-4 text-sm text-slate-500">Belum ada jadwal interview. Tambahkan jadwal di Job Tracker.</p>
+                <p className="mt-4 text-sm text-slate-500">Belum ada jadwal interview. Kalau udah dapet panggilan, catat di Job Tracker ya.</p>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {stats.upcoming.map((s) => (
@@ -218,7 +218,7 @@ export default function DashboardOverview() {
             <Card className="p-6">
               <h2 className="font-bold text-navy-dark">Aktivitas Terakhir</h2>
               {stats.activity.length === 0 ? (
-                <p className="mt-4 text-sm text-slate-500">Belum ada aktivitas.</p>
+                <p className="mt-4 text-sm text-slate-500">Belum ada aktivitas. Yuk mulai!</p>
               ) : (
                 <ul className="mt-4 space-y-3">
                   {stats.activity.map((a) => (

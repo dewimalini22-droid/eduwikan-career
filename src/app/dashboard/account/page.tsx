@@ -26,21 +26,21 @@ export default function AccountPage() {
 
   async function saveName(e: FormEvent) {
     e.preventDefault();
-    if (name.trim().length < 3) return toast.error("Nama minimal 3 karakter.");
+    if (name.trim().length < 3) return toast.error("Namanya minimal 3 huruf ya.");
     setSavingName(true);
     const supabase = createClient();
     const { error } = await supabase.from("profiles").update({ full_name: name.trim() }).eq("id", user.id);
     if (!error) await supabase.auth.updateUser({ data: { full_name: name.trim() } });
     setSavingName(false);
     if (error) return toast.error("Gagal menyimpan: " + error.message);
-    toast.success("Nama berhasil diperbarui.");
+    toast.success("Sip, nama kamu udah diganti.");
     logActivity(user.id, "profile_update", { title: "Nama" });
     refresh();
   }
 
   async function uploadAvatar(file: File) {
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return toast.error("Gunakan gambar PNG, JPG, atau WEBP.");
-    if (file.size > 2 * 1024 * 1024) return toast.error("Ukuran foto maksimal 2 MB.");
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return toast.error("Pakai gambar PNG, JPG, atau WEBP ya.");
+    if (file.size > 2 * 1024 * 1024) return toast.error("Ukuran fotonya maksimal 2 MB ya.");
     setUploading(true);
     const supabase = createClient();
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
@@ -59,14 +59,14 @@ export default function AccountPage() {
     }
     setUploading(false);
     if (error) return toast.error(error.message);
-    toast.success("Foto profil diperbarui.");
+    toast.success("Foto profil baru udah kepasang. Kece!");
     refresh();
   }
 
   async function changePassword(e: FormEvent) {
     e.preventDefault();
     const errs: Record<string, string> = {};
-    if (!pw.current) errs.current = "Masukkan password saat ini.";
+    if (!pw.current) errs.current = "Masukin password yang sekarang dulu ya.";
     if (pw.next.length < 8) errs.next = "Password baru minimal 8 karakter.";
     if (pw.confirm !== pw.next) errs.confirm = "Konfirmasi password tidak sama.";
     setPwErrors(errs);
@@ -76,13 +76,13 @@ export default function AccountPage() {
     const { error: verifyErr } = await supabase.auth.signInWithPassword({ email: user.email!, password: pw.current });
     if (verifyErr) {
       setSavingPw(false);
-      return setPwErrors({ current: "Password saat ini salah." });
+      return setPwErrors({ current: "Password yang sekarang salah nih." });
     }
     const { error } = await supabase.auth.updateUser({ password: pw.next });
     setSavingPw(false);
     if (error) return toast.error(friendlyAuthError(error.message));
     setPw({ current: "", next: "", confirm: "" });
-    toast.success("Password berhasil diubah.");
+    toast.success("Password udah diganti. Akunmu makin aman!");
     logActivity(user.id, "profile_update", { title: "Password" });
   }
 
@@ -91,7 +91,7 @@ export default function AccountPage() {
 
   return (
     <div className="animate-fade-up">
-      <PageHeader title="My Account" description="Kelola profil, keamanan akun, dan lihat status akses membership." />
+      <PageHeader title="My Account" description="Atur profil, keamanan akun, dan cek status aksesmu di sini." />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="p-6 text-center">
           <div className="relative mx-auto h-24 w-24">
@@ -137,7 +137,7 @@ export default function AccountPage() {
                 <dd className="mt-1 font-bold text-navy-dark">{status === "active" ? (membership?.expires_at ? formatDate(membership.expires_at) : "Selamanya") : "-"}</dd>
               </div>
             </dl>
-            {!hasAccess && <p className="mt-4 text-sm text-slate-500">Akses diaktifkan oleh admin Eduwikan setelah pembelian produk terverifikasi.</p>}
+            {!hasAccess && <p className="mt-4 text-sm text-slate-500">Akses bakal diaktifin admin Eduwikan setelah pembelianmu dicek.</p>}
           </Card>
 
           <Card className="p-6">

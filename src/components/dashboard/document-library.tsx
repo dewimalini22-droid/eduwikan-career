@@ -61,9 +61,9 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
     const ext = doc.file_path.split(".").pop();
     const { data, error } = await createClient().storage.from("materials").createSignedUrl(doc.file_path, 120, { download: `${doc.title}.${ext}` });
     setBusy(null);
-    if (error || !data) return toast.error("Gagal membuat link download. " + (error?.message ?? ""));
+    if (error || !data) return toast.error("Yah, link download-nya gagal dibuat. " + (error?.message ?? ""));
     window.location.assign(data.signedUrl);
-    toast.success("Download dimulai.");
+    toast.success("Download dimulai, cek folder unduhanmu ya.");
     markDone(doc, true);
     logActivity(user.id, "download", { title: doc.title, id: doc.id });
   }
@@ -74,7 +74,7 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
       const { data } = await createClient().storage.from("materials").createSignedUrl(doc.file_path, 600);
       url = data?.signedUrl ?? null;
     }
-    if (!url) return toast.error("Template belum tersedia.");
+    if (!url) return toast.error("Template-nya belum tersedia.");
     window.open(url, "_blank", "noopener,noreferrer");
     trackOpen(user.id, "document", doc.id, doc.title);
     logActivity(user.id, "open_template", { title: doc.title, id: doc.id });
@@ -96,7 +96,7 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
       <AccessBanner />
       <PageHeader
         title={current ? current.name : "My Career Documents"}
-        description={current?.description ?? "Semua template dokumen lamaran kerja yang bisa kamu unduh dan edit."}
+        description={current?.description ?? "Semua template lamaran kerja, tinggal download dan edit sesuai datamu."}
       />
       <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
         <CategoryPill href="/dashboard/documents" active={!categorySlug} label="Semua" />
@@ -109,7 +109,7 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
         {!docs ? (
           <Spinner />
         ) : docs.length === 0 ? (
-          <EmptyState icon={<FolderOpen className="h-6 w-6" />} title="Belum ada dokumen" description="Dokumen untuk kategori ini akan segera tersedia." />
+          <EmptyState icon={<FolderOpen className="h-6 w-6" />} title="Belum ada dokumen di sini" description="Dokumen buat kategori ini segera hadir, tunggu ya." />
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {docs.map((d) => {
@@ -156,7 +156,7 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
                         </Button>
                       </div>
                     ) : (
-                      <p className="mt-5 rounded-lg bg-light px-3 py-2 text-center text-xs font-medium text-slate-500">File sedang disiapkan admin</p>
+                      <p className="mt-5 rounded-lg bg-light px-3 py-2 text-center text-xs font-medium text-slate-500">File-nya lagi disiapin admin</p>
                     )}
                     {available && (
                       <button onClick={() => markDone(d, !done.has(d.id))} className="mt-3 text-xs font-semibold text-slate-500 hover:text-navy">

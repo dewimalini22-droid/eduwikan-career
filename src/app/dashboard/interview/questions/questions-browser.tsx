@@ -69,7 +69,7 @@ export function QuestionsBrowser() {
   return (
     <div className="animate-fade-up">
       <AccessBanner />
-      <PageHeader title="Interview Questions" description={catInfo?.description ?? "Pertanyaan wawancara kerja lengkap dengan contoh jawaban dan tips. Tandai yang sudah kamu pelajari."} />
+      <PageHeader title="Interview Questions" description={catInfo?.description ?? "Pertanyaan interview lengkap sama contoh jawaban dan tipsnya. Centang yang udah kamu kuasai."} />
       <AccessGate>
         <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
           {[{ value: "all", label: "Semua" }, ...QUESTION_CATEGORIES].map((c) => (
@@ -89,7 +89,7 @@ export function QuestionsBrowser() {
           </div>
           <label className="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={onlyUnlearned} onChange={(e) => setOnlyUnlearned(e.target.checked)} className="h-4 w-4 accent-navy" />
-            Hanya yang belum dipelajari
+            Tampilkan yang belum dipelajari aja
           </label>
           <span className="text-sm font-semibold text-navy">
             {learnedInCat}/{totalInCat.length} dipelajari
@@ -99,7 +99,7 @@ export function QuestionsBrowser() {
         {!questions ? (
           <Spinner />
         ) : filtered.length === 0 ? (
-          <EmptyState icon={<Search className="h-6 w-6" />} title="Tidak ada pertanyaan yang cocok" description="Coba ubah kata kunci atau kategori." />
+          <EmptyState icon={<Search className="h-6 w-6" />} title="Nggak ketemu pertanyaannya" description="Coba ganti kata kunci atau kategorinya." />
         ) : (
           <ul className="space-y-3">
             {filtered.map((q, idx) => {

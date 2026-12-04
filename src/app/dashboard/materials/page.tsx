@@ -29,7 +29,7 @@ export default function MaterialsPage() {
   return (
     <div className="animate-fade-up">
       <AccessBanner />
-      <PageHeader title="Materi & Panduan" description="Panduan praktis Career Development: CV, portfolio, interview, komunikasi, dan dunia kerja." />
+      <PageHeader title="Materi & Panduan" description="Panduan praktis seputar CV, portfolio, interview, sampai hari pertama kerja." />
       <AccessGate>
         {!items ? (
           <Spinner />

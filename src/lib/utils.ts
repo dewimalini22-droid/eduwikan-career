@@ -44,13 +44,13 @@ export function toLocalInput(value: string | null) {
 
 export function friendlyAuthError(message: string) {
   const m = message.toLowerCase();
-  if (m.includes("invalid login")) return "Email atau password salah.";
-  if (m.includes("email not confirmed")) return "Email belum diverifikasi. Cek kotak masuk email kamu.";
-  if (m.includes("already registered") || m.includes("already been registered")) return "Email ini sudah terdaftar. Silakan login.";
-  if (m.includes("password should be")) return "Password minimal 8 karakter.";
-  if (m.includes("rate limit") || m.includes("security purposes")) return "Terlalu banyak percobaan. Coba lagi beberapa saat lagi.";
-  if (m.includes("same password") || m.includes("different from the old")) return "Password baru harus berbeda dari password lama.";
-  if (m.includes("failed to fetch")) return "Tidak bisa terhubung ke server. Periksa koneksi internet atau konfigurasi Supabase.";
+  if (m.includes("invalid login")) return "Email atau password-nya salah nih. Coba cek lagi ya.";
+  if (m.includes("email not confirmed")) return "Email kamu belum diverifikasi. Cek inbox dan klik link verifikasinya dulu ya.";
+  if (m.includes("already registered") || m.includes("already been registered")) return "Email ini udah terdaftar. Langsung login aja.";
+  if (m.includes("password should be")) return "Password-nya minimal 8 karakter ya.";
+  if (m.includes("rate limit") || m.includes("security purposes")) return "Kebanyakan percobaan nih. Tunggu sebentar, terus coba lagi ya.";
+  if (m.includes("same password") || m.includes("different from the old")) return "Password baru harus beda dari yang lama ya.";
+  if (m.includes("failed to fetch")) return "Nggak bisa nyambung ke server. Coba cek koneksi internetmu ya.";
   return message;
 }
 

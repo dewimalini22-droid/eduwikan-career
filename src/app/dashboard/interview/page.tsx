@@ -11,19 +11,19 @@ import { CAREER_CHECKLIST, QUESTION_CATEGORIES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 
 const STAR = [
-  { k: "S", t: "Situation", d: "Gambarkan konteks atau situasinya secara singkat dan jelas." },
-  { k: "T", t: "Task", d: "Jelaskan tanggung jawab, target, atau tantangan yang kamu pegang." },
-  { k: "A", t: "Action", d: "Ceritakan langkah konkret yang KAMU ambil. Ini bagian terpanjang." },
-  { k: "R", t: "Result", d: "Tutup dengan hasil yang terukur dan pelajaran yang kamu dapat." },
+  { k: "S", t: "Situation", d: "Ceritain dulu situasinya, singkat dan jelas aja." },
+  { k: "T", t: "Task", d: "Apa tugas, target, atau tantangan yang kamu pegang waktu itu?" },
+  { k: "A", t: "Action", d: "Apa aja yang KAMU lakuin? Ini bagian yang paling panjang." },
+  { k: "R", t: "Result", d: "Tutup dengan hasilnya (pakai angka kalau bisa) dan pelajaran yang kamu dapet." },
 ];
 
 const TIPS = [
-  "Jawab dengan struktur: poin utama dulu, lalu contoh.",
-  "Idealnya satu jawaban 1 sampai 2 menit, jangan bertele-tele.",
-  "Gunakan angka untuk menunjukkan dampak (%, jumlah, waktu).",
-  "Jujur jika tidak tahu, lalu tunjukkan cara berpikirmu.",
-  "Jangan menjelekkan kampus, perusahaan, atau atasan lama.",
-  "Selalu siapkan 2 sampai 3 pertanyaan untuk pewawancara.",
+  "Sampaikan poin utamanya dulu, baru kasih contoh.",
+  "Satu jawaban cukup 1 sampai 2 menit, nggak usah muter-muter.",
+  "Pakai angka biar dampaknya kelihatan (%, jumlah, waktu).",
+  "Kalau nggak tahu, jujur aja, terus tunjukin cara mikirmu.",
+  "Jangan jelek-jelekin kampus, kantor, atau atasan lama.",
+  "Siapin 2 sampai 3 pertanyaan buat pewawancara.",
 ];
 
 export default function InterviewPrepPage() {
@@ -51,10 +51,10 @@ export default function InterviewPrepPage() {
       <AccessBanner />
       <PageHeader
         title="Interview Preparation"
-        description="Latihan wawancara kerja: pelajari pertanyaan, contoh jawaban, STAR Method, dan checklist persiapan."
+        description="Latihan interview di sini: pelajari pertanyaannya, intip contoh jawaban, dan kuasai STAR Method."
         action={
           <Link href="/dashboard/interview/questions" className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand-yellow px-5 text-sm font-semibold text-navy-dark shadow-soft hover:bg-brand-yellow-dark">
-            Mulai Latihan <ArrowRight className="h-4 w-4" />
+            Yuk Latihan <ArrowRight className="h-4 w-4" />
           </Link>
         }
       />
@@ -92,7 +92,7 @@ export default function InterviewPrepPage() {
           <Target className="h-5 w-5 text-navy" />
           <h2 className="font-bold text-navy-dark">STAR Method Guide</h2>
         </div>
-        <p className="mt-1 text-sm text-slate-500">Kerangka menjawab pertanyaan behavioral seperti &quot;Ceritakan saat kamu menghadapi konflik&quot;.</p>
+        <p className="mt-1 text-sm text-slate-500">Rumus simpel buat jawab pertanyaan berbasis pengalaman, misalnya &quot;Ceritain pengalamanmu waktu menghadapi konflik&quot;.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STAR.map((s) => (
             <div key={s.k} className="rounded-xl bg-light p-4">

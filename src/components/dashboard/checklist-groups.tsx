@@ -31,7 +31,7 @@ export function ChecklistGroups({ groups = CAREER_CHECKLIST, onChange }: { group
 
   async function toggle(id: string, label: string) {
     if (!done) return;
-    if (!hasAccess) return toast.info("Checklist bisa diisi setelah akses produk aktif.");
+    if (!hasAccess) return toast.info("Checklist bisa diisi setelah aksesmu aktif ya.");
     const value = !done.has(id);
     const next = new Set(done);
     if (value) next.add(id);
