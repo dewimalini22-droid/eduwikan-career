@@ -162,7 +162,7 @@ export function Hero() {
 /* PRODUK — 3 kartu, harga dari tabel products                          */
 /* ------------------------------------------------------------------ */
 const PRODUCT_ICON = { excel: Sheet, accounting: Calculator, career: Briefcase } as const;
-const FALLBACK_NAME = { excel: "Belajar Excel dari 0", accounting: "Template Keuangan & Bisnis", career: "CV & Persiapan Karier" } as const;
+const FALLBACK_NAME = { excel: "Excel & Template Admin", accounting: "Accounting & Template Laporan Keuangan", career: "Berkas Lengkap Career" } as const;
 const FALLBACK_TAG = { excel: "Dari nol sampai pede ngolah data.", accounting: "Laporan keuangan rapi tanpa ribet.", career: "Siap lamar kerja, siap interview." } as const;
 
 export function Products({ products = [] }: { products?: Product[] }) {
@@ -182,7 +182,7 @@ export function Products({ products = [] }: { products?: Product[] }) {
             const meta = PRODUCT_META[slug];
             const Icon = PRODUCT_ICON[slug];
             const featured = i === 0;
-            const priced = p?.is_for_sale && p.price > 0;
+            const priced = !!p && p.price > 0;
             return (
               <article
                 key={slug}
@@ -659,6 +659,11 @@ export function Footer() {
             <li className="pt-2">
               <Link href="/login" className="hover:text-brand-yellow">
                 Login Member
+              </Link>
+            </li>
+            <li>
+              <Link href="/dashboard/affiliate" className="hover:text-brand-yellow">
+                Jadi Affiliate
               </Link>
             </li>
           </ul>

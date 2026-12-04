@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { REF_COOKIE, REF_RE } from "@/lib/affiliate";
 import { createInvoice, xenditConfigured } from "@/lib/payments/xendit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -45,13 +46,21 @@ export async function POST(request: NextRequest) {
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (pending?.invoice_url && pending.amount === product.price) {
+  if (pending?.invoice_url && pending.amount === product.price && !request.cookies.get(REF_COOKIE)) {
     return NextResponse.json({ invoice_url: pending.invoice_url, order_id: pending.id });
+  }
+
+  // affiliate dari link ?ref= (cookie 30 hari). Beli lewat link sendiri nggak dihitung.
+  let affiliateId: string | null = null;
+  const ref = request.cookies.get(REF_COOKIE)?.value;
+  if (ref && REF_RE.test(ref)) {
+    const { data: aff } = await admin.from("affiliates").select("user_id").eq("code", ref).eq("status", "approved").maybeSingle();
+    if (aff && aff.user_id !== auth.user.id) affiliateId = aff.user_id;
   }
 
   const { data: order, error: orderErr } = await admin
     .from("orders")
-    .insert({ user_id: auth.user.id, product: slug, amount: product.price })
+    .insert({ user_id: auth.user.id, product: slug, amount: product.price, affiliate_id: affiliateId })
     .select("id")
     .single();
   if (orderErr || !order) return NextResponse.json({ error: "Gagal bikin order: " + (orderErr?.message ?? "") }, { status: 500 });

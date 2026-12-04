@@ -12,6 +12,7 @@ Platform belajar dengan 3 produk yang dijual terpisah: **Excel** (Belajar Excel 
    - `supabase/seed.sql` (kategori, daftar dokumen, 6 materi panduan, 32 pertanyaan interview)
    - `supabase/migrations/20261205000000_products.sql` (3 produk, akses per produk, order pembayaran)
    - `supabase/seed_products.sql` (modul & template awal Excel dan Accounting)
+   - `supabase/migrations/20261206000000_affiliates.sql` (affiliate, klik, komisi, pencairan)
 3. **Authentication > URL Configuration**
    - Site URL: URL website kamu (mis. `https://career.eduwikan.id`, atau `http://localhost:3000` saat development)
    - Redirect URLs: tambahkan `https://DOMAIN-KAMU/auth/callback` dan `http://localhost:3000/auth/callback`
@@ -51,6 +52,13 @@ Login ulang, menu **Admin Dashboard** muncul di sidebar (`/admin`).
 2. **Settings > API Keys**: buat secret key dengan izin *Write* untuk Money-In → isi `XENDIT_SECRET_KEY` di Vercel.
 3. **Settings > Webhooks**: salin *Webhook verification token* → isi `XENDIT_CALLBACK_TOKEN`. Di bagian **Invoices paid**, isi URL `https://DOMAIN-KAMU/api/webhooks/xendit`.
 4. Tes dulu pakai mode Test (`xnd_development_...`), baru ganti ke key Live.
+
+### Affiliate
+
+- Member daftar di **Dashboard > Affiliate** (kode + rekening/e-wallet), admin menyetujui di **Admin > Affiliate**.
+- Link `https://DOMAIN/?ref=kode` menyimpan cookie 30 hari (klik terakhir yang dihitung) dan mencatat klik.
+- Saat order Xendit lunas, `mark_order_paid` otomatis mencatat komisi (default 20%, bisa diubah global atau per affiliate). Beli lewat link sendiri tidak dihitung.
+- Admin transfer manual, lalu klik **Bayar > Sudah Saya Transfer** untuk menandai semua komisi affiliate itu lunas.
 
 ## 5. Mengunggah file template
 

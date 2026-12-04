@@ -7,6 +7,7 @@ import {
   FileSignature,
   FileText,
   FolderOpen,
+  HandCoins,
   LayoutDashboard,
   ListChecks,
   Lock,
@@ -42,8 +43,8 @@ type NavItem = { href: string; label: string; icon: LucideIcon; sub?: boolean; p
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Beranda", icon: LayoutDashboard },
   { href: "/dashboard/produk", label: "Produk & Pembelian", icon: ShoppingBag },
-  { heading: "Excel", href: "/dashboard/excel", label: "Belajar Excel", icon: Sheet, product: "excel" },
-  { heading: "Accounting", href: "/dashboard/accounting", label: "Keuangan & Bisnis", icon: Calculator, product: "accounting" },
+  { heading: "Excel", href: "/dashboard/excel", label: "Excel & Template Admin", icon: Sheet, product: "excel" },
+  { heading: "Accounting", href: "/dashboard/accounting", label: "Laporan Keuangan", icon: Calculator, product: "accounting" },
   { heading: "Career", href: "/dashboard/career", label: "Ringkasan Karier", icon: Rocket, product: "career" },
   { href: "/dashboard/documents", label: "My Career Documents", icon: FolderOpen, product: "career" },
   { href: "/dashboard/documents/cv-ats", label: "CV ATS", icon: FileText, sub: true, product: "career" },
@@ -55,7 +56,8 @@ const NAV: NavItem[] = [
   { href: "/dashboard/materials", label: "Materi & Panduan", icon: BookOpen, product: "career" },
   { href: "/dashboard/tracker", label: "Job Tracker", icon: Briefcase, product: "career" },
   { href: "/dashboard/checklist", label: "Career Checklist", icon: ListChecks, product: "career" },
-  { heading: "Akun", href: "/dashboard/account", label: "My Account", icon: UserCircle },
+  { heading: "Akun", href: "/dashboard/affiliate", label: "Affiliate", icon: HandCoins },
+  { href: "/dashboard/account", label: "My Account", icon: UserCircle },
 ];
 
 export function DashboardShell({ children }: { children: ReactNode }) {

@@ -1,5 +1,5 @@
 export const FAQS = [
-  ["Apa itu Eduwikan?", "Eduwikan itu tempat belajar online buat upgrade skill kerja. Ada 3 produk: Belajar Excel dari 0, Template Keuangan & Bisnis (Accounting), dan CV & Persiapan Karier. Semuanya bisa diakses dari satu akun."],
+  ["Apa itu Eduwikan?", "Eduwikan itu tempat belajar online buat upgrade skill kerja. Ada 3 produk: Excel & Template Admin, Accounting & Template Laporan Keuangan, dan Berkas Lengkap Career. Semuanya bisa diakses dari satu akun."],
   ["Kalau aku beli Excel, produk lain ikut kebuka?", "Nggak. Tiap produk dibeli terpisah, jadi kamu cuma bayar yang kamu butuhin. Produk lain tetap kekunci sampai kamu beli juga."],
   ["Bayarnya pakai apa?", "Bisa pakai QRIS, transfer bank lewat Virtual Account, e-wallet (OVO, DANA, ShopeePay, dan lainnya), atau bayar di minimarket. Pembayaran diproses lewat Xendit."],
   ["Setelah bayar, berapa lama produknya kebuka?", "Biasanya cuma beberapa detik setelah pembayaran berhasil, otomatis tanpa nunggu admin. Kalau 10 menit belum kebuka, chat admin di WhatsApp ya."],
@@ -7,5 +7,6 @@ export const FAQS = [
   ["Apakah template bisa diedit?", "Bisa banget. Template-nya ada dalam format XLSX, DOCX, PPTX, PDF, atau link Google Docs, jadi tinggal kamu sesuaiin."],
   ["Aku pemula banget, bisa ikut kelas Excel?", "Bisa. Modulnya mulai dari kenalan sama sel dan kolom, terus pelan-pelan naik ke rumus, VLOOKUP, sampai Pivot Table."],
   ["Apakah bisa diakses melalui HP?", "Bisa. Tampilannya enak dibuka di HP, tablet, ataupun laptop."],
+  ["Bisa dapet uang dari Eduwikan?", "Bisa! Daftar jadi affiliate di menu Affiliate setelah login. Kamu dapet link khusus, dan tiap ada yang beli lewat link itu kamu dapet komisi dari harga produknya."],
   ["Bagaimana jika lupa password?", "Santai aja. Klik \"Lupa password\" di halaman login, masukin email kamu, terus ikutin link yang kami kirim ke email buat bikin password baru."],
 ];

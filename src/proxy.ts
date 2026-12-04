@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { applyRef, newRefFrom } from "@/lib/affiliate";
 import { isSupabaseConfigured, SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 
 const MEMBER_PREFIX = "/dashboard";
@@ -7,6 +8,11 @@ const ADMIN_PREFIX = "/admin";
 const GUEST_ONLY = ["/login", "/register"];
 
 export async function proxy(request: NextRequest) {
+  const ref = newRefFrom(request);
+  return applyRef(await handle(request), ref);
+}
+
+async function handle(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isProtected = pathname.startsWith(MEMBER_PREFIX) || pathname.startsWith(ADMIN_PREFIX);
 

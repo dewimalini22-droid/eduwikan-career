@@ -50,7 +50,7 @@ export function ProductCards() {
               </>
             ) : (
               <>
-                {info?.is_for_sale && info.price > 0 && (
+                {info && info.price > 0 && (
                   <p className="mt-4 text-2xl font-extrabold text-navy-dark">
                     {formatRupiah(info.price)}
                     <span className="ml-1 text-xs font-semibold text-slate-400">{info.access_days ? `/ ${info.access_days} hari` : "sekali bayar"}</span>

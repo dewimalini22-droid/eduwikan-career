@@ -20,13 +20,18 @@ create table if not exists public.products (
 );
 
 insert into public.products (slug, name, tagline, description, price, sort_order) values
-  ('excel', 'Belajar Excel dari 0', 'Dari nol sampai pede ngolah data.',
-   'Modul step-by-step, studi kasus kerjaan admin beneran, plus tips shortcut biar kerja makin cepet.', 0, 1),
-  ('accounting', 'Template Keuangan & Bisnis', 'Laporan keuangan rapi tanpa ribet.',
-   'Template jurnal sampai laporan keuangan yang udah otomatis. Cocok buat UMKM, freelancer, dan bisnis kecil.', 0, 2),
-  ('career', 'CV & Persiapan Karier', 'Siap lamar kerja, siap interview.',
-   'Template CV ATS, cover letter, email lamaran, contekan jawaban interview, dan Job Tracker.', 0, 3)
+  ('excel', 'Excel & Template Admin', 'Dari nol sampai pede ngolah data.',
+   'Modul Excel step-by-step, studi kasus kerjaan admin beneran, plus template admin yang tinggal pakai.', 59000, 1),
+  ('accounting', 'Accounting & Template Laporan Keuangan', 'Laporan keuangan rapi tanpa ribet.',
+   'Template jurnal sampai laporan keuangan yang udah otomatis. Cocok buat UMKM, freelancer, dan bisnis kecil.', 49000, 2),
+  ('career', 'Berkas Lengkap Career', 'Siap lamar kerja, siap interview.',
+   'Template CV ATS, cover letter, email lamaran, contekan jawaban interview, dan Job Tracker.', 39000, 3)
 on conflict (slug) do nothing;
+
+-- nama & harga resmi (cuma diisi kalau harga belum pernah diatur admin)
+update public.products set name = 'Excel & Template Admin', price = 59000 where slug = 'excel' and price = 0;
+update public.products set name = 'Accounting & Template Laporan Keuangan', price = 49000 where slug = 'accounting' and price = 0;
+update public.products set name = 'Berkas Lengkap Career', price = 39000 where slug = 'career' and price = 0;
 
 -- ---------------------------------------------------------------------
 -- 2. AKSES PER PRODUK

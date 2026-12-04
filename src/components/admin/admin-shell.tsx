@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowLeft, FolderCog, LayoutDashboard, LogOut, Menu, Package, Receipt, Users, X } from "lucide-react";
+import { Activity, ArrowLeft, FolderCog, HandCoins, LayoutDashboard, LogOut, Menu, Package, Receipt, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -14,6 +14,7 @@ const NAV = [
   { href: "/admin/users", label: "Pengguna", icon: Users },
   { href: "/admin/products", label: "Produk & Harga", icon: Package },
   { href: "/admin/orders", label: "Pembayaran", icon: Receipt },
+  { href: "/admin/affiliates", label: "Affiliate", icon: HandCoins },
   { href: "/admin/materials", label: "Materi & File", icon: FolderCog },
   { href: "/admin/activity", label: "Aktivitas", icon: Activity },
 ];

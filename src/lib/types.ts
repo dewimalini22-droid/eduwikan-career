@@ -161,3 +161,37 @@ export type ActivityLog = {
   detail: Record<string, unknown>;
   created_at: string;
 };
+
+export type AffiliateStatus = "pending" | "approved" | "rejected" | "suspended";
+
+export type Affiliate = {
+  user_id: string;
+  code: string;
+  status: AffiliateStatus;
+  commission_percent: number | null;
+  payout_method: "bank" | "ewallet" | null;
+  payout_provider: string | null;
+  payout_account: string | null;
+  payout_name: string | null;
+  promo_note: string | null;
+  admin_note: string | null;
+  approved_at: string | null;
+  created_at: string;
+};
+
+export type AffiliateSettings = { commission_percent: number; min_payout: number; is_open: boolean };
+
+export type AffiliateCommission = {
+  id: string;
+  affiliate_id: string;
+  order_id: string;
+  product: ProductSlug;
+  order_amount: number;
+  percent: number;
+  amount: number;
+  status: "unpaid" | "paid" | "cancelled";
+  payout_id: string | null;
+  created_at: string;
+};
+
+export type AffiliatePayout = { id: string; affiliate_id: string; amount: number; transfer_note: string | null; paid_at: string };

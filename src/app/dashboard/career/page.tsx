@@ -96,7 +96,7 @@ export default function CareerOverview() {
     <div className="animate-fade-up">
       <AccessBanner product="career" />
       <div className="mb-6">
-        <p className="text-sm font-semibold text-slate-500">CV & Persiapan Karier</p>
+        <p className="text-sm font-semibold text-slate-500">Berkas Lengkap Career</p>
         <h1 className="text-2xl font-extrabold tracking-tight text-navy-dark sm:text-3xl">Semangat, {firstName} 🚀</h1>
         <p className="mt-1 text-sm text-slate-500">Yuk lanjut. Sedikit-sedikit, lama-lama siap kerja!</p>
       </div>
