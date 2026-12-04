@@ -1,6 +1,7 @@
 "use client";
 
-import { Activity, BookOpen, FileText, MessageSquareText, UserCheck, UserX, Users, Zap } from "lucide-react";
+import { Activity, BookOpen, FileText, MessageSquareText, Receipt, UserCheck, UserX, Users, Wallet, Zap } from "lucide-react";
+import { PRODUCT_META, PRODUCT_ORDER, formatRupiah } from "@/lib/constants";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ADMIN_ACTION_LABEL, useUserNames } from "@/components/admin/use-user-names";
@@ -10,7 +11,9 @@ import { createClient } from "@/lib/supabase/client";
 import type { ActivityLog, Profile } from "@/lib/types";
 import { formatDate, timeAgo } from "@/lib/utils";
 
-type Stats = Record<"total_users" | "active_members" | "active_7d" | "inactive_accounts" | "total_documents" | "total_materials" | "total_questions", number>;
+type Stats = Record<"total_users" | "active_members" | "active_7d" | "inactive_accounts" | "total_documents" | "total_materials" | "total_questions" | "paid_orders" | "revenue", number> & {
+  per_product?: Record<string, number>;
+};
 
 export default function AdminOverview() {
   const toast = useToast();
@@ -38,7 +41,10 @@ export default function AdminOverview() {
 
   const cards = [
     { label: "Total Pengguna", value: stats.total_users, icon: Users },
-    { label: "Member Akses Aktif", value: stats.active_members, icon: UserCheck },
+    { label: "Punya Minimal 1 Produk", value: stats.active_members, icon: UserCheck },
+    { label: "Pembayaran Lunas", value: stats.paid_orders ?? 0, icon: Receipt },
+    { label: "Total Pemasukan", value: formatRupiah(stats.revenue ?? 0), icon: Wallet },
+    ...PRODUCT_ORDER.map((p) => ({ label: `Pemilik ${PRODUCT_META[p].short}`, value: stats.per_product?.[p] ?? 0, icon: UserCheck })),
     { label: "Aktif 7 Hari Terakhir", value: stats.active_7d, icon: Zap },
     { label: "Akun Dinonaktifkan", value: stats.inactive_accounts, icon: UserX },
     { label: "Dokumen", value: stats.total_documents, icon: FileText },
@@ -48,7 +54,7 @@ export default function AdminOverview() {
 
   return (
     <div className="animate-fade-up">
-      <PageHeader title="Admin Overview" description="Ringkasan pengguna, membership, dan konten Eduwikan Career." />
+      <PageHeader title="Admin Overview" description="Ringkasan pengguna, penjualan produk, dan konten Eduwikan." />
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {cards.map((c) => (
           <Card key={c.label} className="p-5">

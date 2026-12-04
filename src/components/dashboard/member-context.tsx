@@ -3,27 +3,37 @@
 import type { User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { createClient } from "@/lib/supabase/client";
-import type { Membership, Profile, Role } from "@/lib/types";
+import type { Product, ProductAccess, ProductSlug, Profile, Role } from "@/lib/types";
 
 type MemberState = {
   user: User;
   profile: Profile | null;
   role: Role;
-  membership: Membership | null;
+  products: Product[];
+  accessRows: ProductAccess[];
+  /** akses aktif per produk */
+  access: Record<ProductSlug, boolean>;
+  /** akses produk Career (fitur karier lama) */
   hasAccess: boolean;
+  can: (product: ProductSlug) => boolean;
   refresh: () => Promise<void>;
 };
 
 const MemberContext = createContext<MemberState | null>(null);
 
-export function computeAccess(m: Membership | null, role: Role) {
-  if (role === "admin") return true;
-  if (!m || m.status !== "active") return false;
-  return !m.expires_at || new Date(m.expires_at) > new Date();
+export function isAccessActive(a: Pick<ProductAccess, "status" | "expires_at"> | null | undefined) {
+  if (!a || a.status !== "active") return false;
+  return !a.expires_at || new Date(a.expires_at) > new Date();
+}
+
+export function computeAccess(rows: ProductAccess[], role: Role): Record<ProductSlug, boolean> {
+  const admin = role === "admin";
+  const has = (p: ProductSlug) => admin || rows.some((r) => r.product === p && isAccessActive(r));
+  return { excel: has("excel"), accounting: has("accounting"), career: has("career") };
 }
 
 export function useMemberLoader() {
-  const [state, setState] = useState<Omit<MemberState, "refresh"> | null>(null);
+  const [state, setState] = useState<Omit<MemberState, "refresh" | "can"> | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -34,15 +44,25 @@ export function useMemberLoader() {
       return;
     }
     const uid = auth.user.id;
-    const [p, r, m] = await Promise.all([
+    const [p, r, a, prods] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", uid).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", uid).maybeSingle(),
-      supabase.from("memberships").select("*").eq("user_id", uid).maybeSingle(),
+      supabase.from("product_access").select("*").eq("user_id", uid),
+      supabase.from("products").select("*").order("sort_order"),
     ]);
     if (p.error) setError(p.error.message);
     const role = (r.data?.role as Role) ?? "member";
-    const membership = (m.data as Membership) ?? null;
-    setState({ user: auth.user, profile: (p.data as Profile) ?? null, role, membership, hasAccess: computeAccess(membership, role) });
+    const accessRows = (a.data ?? []) as ProductAccess[];
+    const access = computeAccess(accessRows, role);
+    setState({
+      user: auth.user,
+      profile: (p.data as Profile) ?? null,
+      role,
+      products: (prods.data ?? []) as Product[],
+      accessRows,
+      access,
+      hasAccess: access.career,
+    });
   }, []);
 
   useEffect(() => {
@@ -53,8 +73,9 @@ export function useMemberLoader() {
   return { state, error, load };
 }
 
-export function MemberProvider({ value, children }: { value: MemberState; children: ReactNode }) {
-  return <MemberContext.Provider value={value}>{children}</MemberContext.Provider>;
+export function MemberProvider({ value, children }: { value: Omit<MemberState, "can">; children: ReactNode }) {
+  const can = (p: ProductSlug) => value.access[p];
+  return <MemberContext.Provider value={{ ...value, can }}>{children}</MemberContext.Provider>;
 }
 
 export function useMember() {

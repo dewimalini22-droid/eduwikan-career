@@ -15,14 +15,14 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             Upgrade Your Skills, <span className="text-brand-yellow">Upgrade Your Career.</span>
           </h2>
           <ul className="mt-8 space-y-4 text-white/85">
-            {["Template CV ATS, cover letter, dan portfolio", "100+ pertanyaan interview dengan contoh jawaban", "Job tracker dan checklist persiapan karier"].map((t) => (
+            {["Belajar Excel dari 0 sampai Pivot Table", "Template keuangan & bisnis yang udah otomatis", "CV ATS, contekan interview, dan Job Tracker"].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" /> {t}
               </li>
             ))}
           </ul>
         </div>
-        <p className="relative text-sm text-white/50">© Eduwikan Career</p>
+        <p className="relative text-sm text-white/50">© Eduwikan</p>
       </aside>
       <main className="flex flex-col bg-white px-5 py-8 sm:px-10">
         <div className="lg:hidden">

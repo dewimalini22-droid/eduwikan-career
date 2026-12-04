@@ -11,13 +11,14 @@ import { useToast } from "@/components/ui/toast";
 import { FILE_TYPE_LABEL, LANGUAGE_LABEL } from "@/lib/constants";
 import { logActivity, setCompleted, trackOpen } from "@/lib/progress";
 import { createClient } from "@/lib/supabase/client";
-import type { CareerDocument, Category } from "@/lib/types";
+import type { CareerDocument, Category, ProductSlug } from "@/lib/types";
 
 const TYPE_ICON = { docx: FileText, pdf: FileText, pptx: Presentation, xlsx: FileSpreadsheet, gdocs: Link2, link: Link2 };
 const TYPE_COLOR = { docx: "bg-sky-50 text-sky-700", pdf: "bg-red-50 text-red-600", pptx: "bg-orange-50 text-orange-600", xlsx: "bg-emerald-50 text-emerald-700", gdocs: "bg-navy-50 text-navy", link: "bg-navy-50 text-navy" };
 
-export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
-  const { user, hasAccess } = useMember();
+export function DocumentLibrary({ categorySlug, product = "career", embedded = false }: { categorySlug?: string; product?: ProductSlug; embedded?: boolean }) {
+  const { user, can } = useMember();
+  const hasAccess = can(product);
   const toast = useToast();
   const [categories, setCategories] = useState<Category[]>([]);
   const [docs, setDocs] = useState<CareerDocument[] | null>(null);
@@ -28,13 +29,13 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
   useEffect(() => {
     const supabase = createClient();
     (async () => {
-      const { data: cats } = await supabase.from("material_categories").select("*").eq("kind", "document").order("sort_order");
+      const { data: cats } = await supabase.from("material_categories").select("*").eq("kind", "document").eq("product", product).order("sort_order");
       setCategories((cats ?? []) as Category[]);
       if (!hasAccess) {
         setDocs([]);
         return;
       }
-      let q = supabase.from("career_documents").select("*").order("sort_order");
+      let q = supabase.from("career_documents").select("*").eq("product", product).order("sort_order");
       const cat = (cats ?? []).find((c) => c.slug === categorySlug);
       if (categorySlug && cat) q = q.eq("category_id", cat.id);
       const [{ data, error }, { data: prog }] = await Promise.all([q, supabase.from("user_progress").select("item_id").eq("user_id", user.id).eq("item_type", "document").eq("completed", true)]);
@@ -51,7 +52,7 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categorySlug, hasAccess, user.id]);
+  }, [categorySlug, hasAccess, product, user.id]);
 
   const current = categories.find((c) => c.slug === categorySlug);
 
@@ -92,24 +93,28 @@ export function DocumentLibrary({ categorySlug }: { categorySlug?: string }) {
   }
 
   return (
-    <div className="animate-fade-up">
-      <AccessBanner />
-      <PageHeader
-        title={current ? current.name : "My Career Documents"}
-        description={current?.description ?? "Semua template lamaran kerja, tinggal download dan edit sesuai datamu."}
-      />
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
-        <CategoryPill href="/dashboard/documents" active={!categorySlug} label="Semua" />
-        {categories.map((c) => (
-          <CategoryPill key={c.id} href={`/dashboard/documents/${c.slug}`} active={c.slug === categorySlug} label={c.name} />
-        ))}
-      </div>
+    <div className={embedded ? "" : "animate-fade-up"}>
+      {!embedded && (
+        <>
+          <AccessBanner product={product} />
+          <PageHeader
+            title={current ? current.name : "My Career Documents"}
+            description={current?.description ?? "Semua template lamaran kerja, tinggal download dan edit sesuai datamu."}
+          />
+          <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
+            <CategoryPill href="/dashboard/documents" active={!categorySlug} label="Semua" />
+            {categories.map((c) => (
+              <CategoryPill key={c.id} href={`/dashboard/documents/${c.slug}`} active={c.slug === categorySlug} label={c.name} />
+            ))}
+          </div>
+        </>
+      )}
 
-      <AccessGate>
+      <AccessGate product={product}>
         {!docs ? (
           <Spinner />
         ) : docs.length === 0 ? (
-          <EmptyState icon={<FolderOpen className="h-6 w-6" />} title="Belum ada dokumen di sini" description="Dokumen buat kategori ini segera hadir, tunggu ya." />
+          <EmptyState icon={<FolderOpen className="h-6 w-6" />} title="Belum ada file di sini" description="File-nya segera hadir, tunggu ya." />
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {docs.map((d) => {

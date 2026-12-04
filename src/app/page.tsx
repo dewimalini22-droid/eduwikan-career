@@ -1,12 +1,29 @@
 import { Navbar } from "@/components/landing/navbar";
-import { AppPreview, Audience, FAQS, Faq, Features, FinalCta, Footer, Hero, HowItWorks, ProblemSolution } from "@/components/landing/sections";
+import { AppPreview, Audience, FAQS, Faq, Features, FinalCta, Footer, Hero, HowItWorks, ProblemSolution, Products } from "@/components/landing/sections";
+import { createClient } from "@supabase/supabase-js";
+import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/supabase/env";
+import type { Product } from "@/lib/types";
+
+// harga produk diambil ulang tiap 1 menit
+export const revalidate = 60;
+
+async function getProducts(): Promise<Product[]> {
+  if (!isSupabaseConfigured) return [];
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+    const { data } = await supabase.from("products").select("*").order("sort_order");
+    return (data ?? []) as Product[];
+  } catch {
+    return [];
+  }
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      name: "Eduwikan Career",
+      name: "Eduwikan",
       slogan: "Upgrade Your Skills, Upgrade Your Career.",
     },
     {
@@ -16,13 +33,15 @@ const jsonLd = {
   ],
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await getProducts();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Navbar />
       <main>
         <Hero />
+        <Products products={products} />
         <ProblemSolution />
         <Features />
         <AppPreview />

@@ -24,6 +24,7 @@ export function useUserNames(ids: (string | null)[]) {
 
 export const ADMIN_ACTION_LABEL: Record<string, string> = {
   register: "Mendaftar akun",
+  purchase: "Membeli produk",
   login: "Login",
   download: "Mengunduh dokumen",
   open_template: "Membuka template",

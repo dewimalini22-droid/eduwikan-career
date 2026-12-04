@@ -14,12 +14,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Eduwikan Career | Upgrade Your Skills, Upgrade Your Career",
-    template: "%s | Eduwikan Career",
+    default: "Eduwikan | Upgrade Your Skills, Upgrade Your Career",
+    template: "%s | Eduwikan",
   },
   description:
-    "Platform persiapan karier untuk mahasiswa, fresh graduate, dan job seekers: template CV ATS, cover letter, portfolio, 100+ pertanyaan interview, dan job application tracker.",
+    "Belajar Excel dari 0, template keuangan & bisnis, dan persiapan karier (CV ATS, interview, job tracker). Bahasa santai, harga masuk akal.",
   keywords: [
+    "belajar Excel",
+    "template laporan keuangan",
     "CV ATS",
     "template CV",
     "cover letter",
@@ -30,11 +32,11 @@ export const metadata: Metadata = {
     "Eduwikan",
   ],
   openGraph: {
-    title: "Eduwikan Career",
-    description: "Semua kebutuhan persiapan kerja dalam satu platform.",
+    title: "Eduwikan",
+    description: "Skill naik, karier ikut naik. Excel, Accounting, dan Career dalam satu akun.",
     type: "website",
     locale: "id_ID",
-    siteName: "Eduwikan Career",
+    siteName: "Eduwikan",
     images: [{ url: "/logo.png", width: 512, height: 512 }],
   },
 };

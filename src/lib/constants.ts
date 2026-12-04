@@ -1,4 +1,4 @@
-import type { JobStatus, QuestionCategory } from "./types";
+import type { JobStatus, ProductSlug, QuestionCategory } from "./types";
 
 export const JOB_STATUSES: { value: JobStatus; label: string; tone: "gray" | "blue" | "yellow" | "purple" | "green" | "red" }[] = [
   { value: "wishlist", label: "Wishlist", tone: "gray" },
@@ -82,10 +82,44 @@ export const FILE_TYPE_LABEL: Record<string, string> = {
 
 export const LANGUAGE_LABEL: Record<string, string> = { id: "Indonesia", en: "English", "id-en": "ID + EN" };
 
+// Kontak resmi (sumber: eduwikan.id)
 export const CONTACT = {
-  // GUESS: ganti dengan kontak resmi Eduwikan
   instagram: "https://instagram.com/eduwikan.id",
   instagramHandle: "@eduwikan.id",
+  tiktok: "https://www.tiktok.com/@eduwikan.id",
   email: "halo@eduwikan.id",
-  whatsapp: "",
+  whatsapp: "https://wa.me/6285182402358",
+  whatsappLabel: "0851-8240-2358",
 };
+
+
+// Info tampilan per produk. Nama, harga, dan status jual diambil dari tabel products.
+export const PRODUCT_META: Record<ProductSlug, { short: string; href: string; emoji: string; accent: string; points: string[] }> = {
+  excel: {
+    short: "Excel",
+    href: "/dashboard/excel",
+    emoji: "📊",
+    accent: "bg-emerald-500",
+    points: ["Modul step-by-step dari dasar", "Studi kasus kerjaan admin beneran", "Tips shortcut biar kerja makin cepet", "File latihan + akses selamanya"],
+  },
+  accounting: {
+    short: "Accounting",
+    href: "/dashboard/accounting",
+    emoji: "🧾",
+    accent: "bg-sky-500",
+    points: ["Template jurnal sampai laporan keuangan", "Rumus udah jadi, tinggal isi", "Panduan akuntansi bahasa santai", "Update template gratis selamanya"],
+  },
+  career: {
+    short: "Career",
+    href: "/dashboard/career",
+    emoji: "🚀",
+    accent: "bg-brand-yellow",
+    points: ["Template CV ATS & portfolio", "Cover letter + body email lamaran", "Contekan jawaban interview", "Job Tracker & Career Checklist"],
+  },
+};
+
+export const PRODUCT_ORDER: ProductSlug[] = ["excel", "accounting", "career"];
+
+export function formatRupiah(n: number) {
+  return "Rp" + n.toLocaleString("id-ID");
+}

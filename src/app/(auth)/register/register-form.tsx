@@ -100,7 +100,7 @@ export function RegisterForm() {
               <Link href="/terms" target="_blank" className="font-semibold text-navy hover:underline">
                 Terms &amp; Conditions
               </Link>{" "}
-              Eduwikan Career.
+              Eduwikan.
             </span>
           </label>
           {errors.terms && <p className="mt-1.5 text-xs text-red-600">{errors.terms}</p>}

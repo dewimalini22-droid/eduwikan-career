@@ -16,13 +16,12 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <Link href={href} className={`flex items-center gap-2.5 ${className}`} aria-label="Eduwikan Career">
+    <Link href={href} className={`flex items-center gap-2.5 ${className}`} aria-label="Eduwikan">
       <LogoMark />
       <span className="leading-none">
         <span className={`block text-[15px] font-extrabold tracking-tight ${light ? "text-white" : "text-navy"}`}>
           EDU<span className="text-brand-yellow-dark">{light ? <span className="text-brand-yellow">WIKAN</span> : "WIKAN"}</span>
         </span>
-        <span className={`mt-0.5 block text-[10px] font-bold tracking-[0.3em] ${light ? "text-white/70" : "text-navy/60"}`}>CAREER</span>
       </span>
     </Link>
   );

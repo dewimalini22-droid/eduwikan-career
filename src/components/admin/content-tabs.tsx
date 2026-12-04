@@ -4,9 +4,9 @@ import { Download, Eye, EyeOff, FileUp, ImageUp, Pencil, Plus, Search, Trash2 } 
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Badge, Button, Field, Input, Modal, Select, Spinner, Textarea } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
-import { FILE_TYPE_LABEL, LANGUAGE_LABEL, QUESTION_CATEGORIES } from "@/lib/constants";
+import { FILE_TYPE_LABEL, LANGUAGE_LABEL, PRODUCT_META, PRODUCT_ORDER, QUESTION_CATEGORIES } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
-import type { CareerDocument, Category, FileType, InterviewQuestion, LearningMaterial, QuestionCategory } from "@/lib/types";
+import type { CareerDocument, Category, FileType, InterviewQuestion, LearningMaterial, ProductSlug, QuestionCategory } from "@/lib/types";
 
 const BUCKET = "materials";
 const MAX_FILE = 50 * 1024 * 1024;
@@ -103,7 +103,10 @@ export function DocumentsTab() {
   useEffect(() => void load(), [load]);
 
   const docCats = cats.filter((c) => c.kind === "document");
-  const catName = (id: string | null) => cats.find((c) => c.id === id)?.name ?? "Tanpa kategori";
+  const catName = (id: string | null) => {
+    const c = cats.find((x) => x.id === id);
+    return c ? `${PRODUCT_META[c.product]?.short ?? c.product} · ${c.name}` : "Tanpa kategori";
+  };
   const filtered = useMemo(
     () => (docs ?? []).filter((d) => (catFilter === "all" || d.category_id === catFilter) && d.title.toLowerCase().includes(query.toLowerCase())),
     [docs, query, catFilter],
@@ -135,7 +138,8 @@ export function DocumentsTab() {
     const stamp = Date.now();
 
     if (file) {
-      const path = `documents/${stamp}-${safeName(file.name)}`;
+      const folder = cats.find((c) => c.id === form.category_id)?.product ?? "career";
+      const path = `${folder}/documents/${stamp}-${safeName(file.name)}`;
       const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type || undefined });
       if (error) {
         setSaving(false);
@@ -147,7 +151,8 @@ export function DocumentsTab() {
       await supabase.storage.from(BUCKET).remove([current.file_path]);
     }
     if (preview) {
-      const path = `previews/${stamp}-${safeName(preview.name)}`;
+      const folder = cats.find((c) => c.id === form.category_id)?.product ?? "career";
+      const path = `${folder}/previews/${stamp}-${safeName(preview.name)}`;
       const { error } = await supabase.storage.from(BUCKET).upload(path, preview, { contentType: preview.type });
       if (error) {
         setSaving(false);
@@ -211,7 +216,7 @@ export function DocumentsTab() {
           <option value="all">Semua kategori</option>
           {docCats.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.name}
+              {PRODUCT_META[c.product]?.short} · {c.name}
             </option>
           ))}
         </Select>
@@ -272,7 +277,7 @@ export function DocumentsTab() {
                 <option value="">Tanpa kategori</option>
                 {docCats.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
+                    {PRODUCT_META[c.product]?.short} · {c.name}
                   </option>
                 ))}
               </Select>
@@ -445,11 +450,13 @@ export function LearningTab() {
           <Field label="Kategori">
             <Select value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })}>
               <option value="">Tanpa kategori</option>
-              {cats.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
+              {cats
+                .filter((c) => c.kind === "learning")
+                .map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {PRODUCT_META[c.product]?.short} · {c.name}
+                  </option>
+                ))}
             </Select>
           </Field>
           <div className="grid grid-cols-2 gap-3">
@@ -616,7 +623,7 @@ export function CategoriesTab() {
   const toast = useToast();
   const { cats, reload } = useCategories();
   const [editing, setEditing] = useState<Category | "new" | null>(null);
-  const [form, setForm] = useState({ name: "", slug: "", description: "", kind: "document" as Category["kind"], sort_order: 0 });
+  const [form, setForm] = useState({ name: "", slug: "", description: "", kind: "document" as Category["kind"], product: "career" as ProductSlug, sort_order: 0 });
   const [saving, setSaving] = useState(false);
   const [del, setDel] = useState<Category | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -624,7 +631,7 @@ export function CategoriesTab() {
 
   function open(c: Category | "new") {
     setEditing(c);
-    setForm(c === "new" ? { name: "", slug: "", description: "", kind: "document", sort_order: cats.length + 1 } : { name: c.name, slug: c.slug, description: c.description ?? "", kind: c.kind, sort_order: c.sort_order });
+    setForm(c === "new" ? { name: "", slug: "", description: "", kind: "document", product: "career", sort_order: cats.length + 1 } : { name: c.name, slug: c.slug, description: c.description ?? "", kind: c.kind, product: c.product, sort_order: c.sort_order });
   }
 
   async function save(e: FormEvent) {
@@ -664,7 +671,7 @@ export function CategoriesTab() {
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-navy-dark">{c.name}</p>
               <p className="text-xs text-slate-500">
-                /{c.slug} · {c.kind === "document" ? "Dokumen" : "Materi"}
+                {PRODUCT_META[c.product]?.emoji} {PRODUCT_META[c.product]?.short} · /{c.slug} · {c.kind === "document" ? "Dokumen" : "Materi"}
               </p>
             </div>
             <RowBtns onEdit={() => open(c)} onDelete={() => setDel(c)} />
@@ -681,6 +688,15 @@ export function CategoriesTab() {
           </Field>
           <Field label="Deskripsi">
             <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          </Field>
+          <Field label="Produk" hint="Isi kategori ini cuma kebuka buat pemilik produk ini.">
+            <Select value={form.product} onChange={(e) => setForm({ ...form, product: e.target.value as ProductSlug })}>
+              {PRODUCT_ORDER.map((p) => (
+                <option key={p} value={p}>
+                  {PRODUCT_META[p].emoji} {PRODUCT_META[p].short}
+                </option>
+              ))}
+            </Select>
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Jenis">

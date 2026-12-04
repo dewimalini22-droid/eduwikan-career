@@ -1,10 +1,11 @@
 export const FAQS = [
-  ["Apa itu Eduwikan Career?", "Eduwikan Career itu platform persiapan kerja. Isinya template dokumen lamaran, materi interview, dan tools buat ngatur proses cari kerja. Semuanya bisa kamu akses dari satu akun."],
-  ["Apa saja yang akan didapatkan?", "Banyak! Ada Career Document Kit (CV ATS, cover letter, surat lamaran, body email, template portfolio), 100+ pertanyaan interview plus contoh jawabannya, STAR Method Guide, Job Application Tracker, checklist persiapan karier, dan panduan pengembangan karier."],
-  ["Apakah template bisa diedit?", "Bisa banget. Template-nya ada dalam format DOCX, PPTX, PDF, atau link Google Docs, jadi tinggal kamu sesuaiin sama data dirimu."],
-  ["Apakah tersedia dalam Bahasa Indonesia dan Inggris?", "Ada dong. CV ATS, cover letter, dan body email tersedia dalam Bahasa Indonesia dan Bahasa Inggris."],
-  ["Bagaimana cara login?", "Daftar dulu di halaman Register, klik link verifikasi yang masuk ke email kamu, lalu login pakai email dan password. Begitu aksesmu aktif, semua materi langsung bisa dibuka."],
+  ["Apa itu Eduwikan?", "Eduwikan itu tempat belajar online buat upgrade skill kerja. Ada 3 produk: Belajar Excel dari 0, Template Keuangan & Bisnis (Accounting), dan CV & Persiapan Karier. Semuanya bisa diakses dari satu akun."],
+  ["Kalau aku beli Excel, produk lain ikut kebuka?", "Nggak. Tiap produk dibeli terpisah, jadi kamu cuma bayar yang kamu butuhin. Produk lain tetap kekunci sampai kamu beli juga."],
+  ["Bayarnya pakai apa?", "Bisa pakai QRIS, transfer bank lewat Virtual Account, e-wallet (OVO, DANA, ShopeePay, dan lainnya), atau bayar di minimarket. Pembayaran diproses lewat Xendit."],
+  ["Setelah bayar, berapa lama produknya kebuka?", "Biasanya cuma beberapa detik setelah pembayaran berhasil, otomatis tanpa nunggu admin. Kalau 10 menit belum kebuka, chat admin di WhatsApp ya."],
+  ["Apakah aksesnya selamanya?", "Iya, sekali bayar dan aksesnya buat kamu. Kamu bisa cek produk apa aja yang udah kamu punya di menu Produk & Pembelian."],
+  ["Apakah template bisa diedit?", "Bisa banget. Template-nya ada dalam format XLSX, DOCX, PPTX, PDF, atau link Google Docs, jadi tinggal kamu sesuaiin."],
+  ["Aku pemula banget, bisa ikut kelas Excel?", "Bisa. Modulnya mulai dari kenalan sama sel dan kolom, terus pelan-pelan naik ke rumus, VLOOKUP, sampai Pivot Table."],
   ["Apakah bisa diakses melalui HP?", "Bisa. Tampilannya enak dibuka di HP, tablet, ataupun laptop."],
   ["Bagaimana jika lupa password?", "Santai aja. Klik \"Lupa password\" di halaman login, masukin email kamu, terus ikutin link yang kami kirim ke email buat bikin password baru."],
-  ["Apakah akses bisa digunakan selamanya?", "Masa aksesnya sesuai paket yang kamu dapat. Kamu bisa cek status dan masa berlakunya kapan aja di menu My Account."],
 ];

@@ -20,8 +20,52 @@ export type Membership = {
   note: string | null;
 };
 
+export type ProductSlug = "excel" | "accounting" | "career";
+
+export type Product = {
+  slug: ProductSlug;
+  name: string;
+  tagline: string | null;
+  description: string | null;
+  price: number;
+  access_days: number | null;
+  is_for_sale: boolean;
+  sort_order: number;
+};
+
+export type AccessStatus = "active" | "expired" | "suspended";
+
+export type ProductAccess = {
+  user_id: string;
+  product: ProductSlug;
+  status: AccessStatus;
+  source: "payment" | "admin";
+  activated_at: string;
+  expires_at: string | null;
+  activated_by: string | null;
+  order_id: string | null;
+  note: string | null;
+};
+
+export type OrderStatus = "pending" | "paid" | "expired" | "failed";
+
+export type Order = {
+  id: string;
+  user_id: string;
+  product: ProductSlug;
+  amount: number;
+  status: OrderStatus;
+  provider: string;
+  provider_invoice_id: string | null;
+  invoice_url: string | null;
+  payment_method: string | null;
+  paid_at: string | null;
+  created_at: string;
+};
+
 export type Category = {
   id: string;
+  product: ProductSlug;
   slug: string;
   name: string;
   description: string | null;
@@ -34,6 +78,7 @@ export type FileType = "docx" | "pdf" | "pptx" | "xlsx" | "gdocs" | "link";
 
 export type CareerDocument = {
   id: string;
+  product: ProductSlug;
   category_id: string | null;
   title: string;
   description: string | null;
@@ -49,6 +94,7 @@ export type CareerDocument = {
 
 export type LearningMaterial = {
   id: string;
+  product: ProductSlug;
   category_id: string | null;
   slug: string;
   title: string;

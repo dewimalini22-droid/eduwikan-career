@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BadgeCheck,
   Briefcase,
+  Calculator,
   CalendarClock,
   Check,
   CheckCircle2,
@@ -17,7 +18,10 @@ import {
   Rocket,
   School,
   Search,
+  Sheet,
+  ShoppingBag,
   Sparkles,
+  Store,
   UserPlus,
   Users,
   type LucideIcon,
@@ -25,7 +29,8 @@ import {
 import Link from "next/link";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { buttonClass } from "@/components/ui/button-class";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT, PRODUCT_META, PRODUCT_ORDER, formatRupiah } from "@/lib/constants";
+import type { Product } from "@/lib/types";
 import { DashboardMockup } from "./dashboard-mockup";
 import { FAQS } from "./faqs";
 
@@ -71,7 +76,7 @@ function CvPaper({ className = "" }: { className?: string }) {
   );
 }
 
-const MARQUEE = ["CV ATS", "Cover Letter", "Portfolio PPTX", "100+ Pertanyaan Interview", "STAR Method", "Job Tracker", "Body Email Lamaran", "Career Checklist", "Surat Lamaran Formal"];
+const MARQUEE = ["Excel dari 0", "VLOOKUP & Pivot", "Template Laporan Keuangan", "Jurnal Otomatis", "CV ATS", "Cover Letter", "100+ Pertanyaan Interview", "Job Tracker", "Arus Kas UMKM"];
 
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE];
@@ -100,26 +105,26 @@ export function Hero() {
         <div className="animate-fade-up">
           <Eyebrow dark>Upgrade Your Skills, Upgrade Your Career</Eyebrow>
           <h1 className="mt-7 text-[clamp(2.6rem,5.4vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-            Persiapkan Kariermu,
+            Skill Naik,
             <br />
-            <span className="text-brand-yellow">Mulai dari Sekarang.</span>
+            <span className="text-brand-yellow">Karier Ikut Naik.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
-            Semua kebutuhan persiapan kerja dalam satu platform. Mulai dari CV ATS, portfolio, cover letter, hingga latihan wawancara kerja untuk membantu kamu lebih percaya diri menghadapi dunia profesional.
+            Belajar Excel dari nol, template keuangan yang tinggal pakai, sampai persiapan CV dan interview. Bahasa santai, harga masuk akal, dan aksesnya buat kamu selamanya.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/register" className={buttonClass("primary", "lg", "!h-14 !rounded-2xl !px-7 text-base")}>
-              Mulai Persiapan Karier <ArrowRight className="h-5 w-5" />
-            </Link>
-            <a href="#materi" className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 text-base font-semibold text-white transition hover:bg-white/10">
-              Lihat Fitur
+            <a href="#produk" className={buttonClass("primary", "lg", "!h-14 !rounded-2xl !px-7 text-base")}>
+              Lihat 3 Produknya <ArrowRight className="h-5 w-5" />
             </a>
+            <Link href="/register" className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 text-base font-semibold text-white transition hover:bg-white/10">
+              Daftar Gratis
+            </Link>
           </div>
           <ul className="mt-12 flex flex-wrap gap-2.5">
             {[
-              [Briefcase, "Career Preparation Tools"],
-              [MessageSquareText, "Interview Practice"],
-              [FileText, "Professional Templates"],
+              [Sheet, "Excel"],
+              [Calculator, "Accounting"],
+              [Briefcase, "Career"],
             ].map(([Icon, label]) => {
               const I = Icon as LucideIcon;
               return (
@@ -154,14 +159,84 @@ export function Hero() {
 }
 
 /* ------------------------------------------------------------------ */
+/* PRODUK — 3 kartu, harga dari tabel products                          */
+/* ------------------------------------------------------------------ */
+const PRODUCT_ICON = { excel: Sheet, accounting: Calculator, career: Briefcase } as const;
+const FALLBACK_NAME = { excel: "Belajar Excel dari 0", accounting: "Template Keuangan & Bisnis", career: "CV & Persiapan Karier" } as const;
+const FALLBACK_TAG = { excel: "Dari nol sampai pede ngolah data.", accounting: "Laporan keuangan rapi tanpa ribet.", career: "Siap lamar kerja, siap interview." } as const;
+
+export function Products({ products = [] }: { products?: Product[] }) {
+  return (
+    <section id="produk" className="bg-white py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <Eyebrow>Produk Eduwikan</Eyebrow>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Pilih yang Kamu Butuhin Sekarang</h2>
+          </div>
+          <p className="max-w-sm text-lg text-slate-600">Beli satu-satu sesuai kebutuhan. Semua bisa diakses dari satu akun, dan produk yang udah dibayar langsung kebuka.</p>
+        </div>
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {PRODUCT_ORDER.map((slug, i) => {
+            const p = products.find((x) => x.slug === slug);
+            const meta = PRODUCT_META[slug];
+            const Icon = PRODUCT_ICON[slug];
+            const featured = i === 0;
+            const priced = p?.is_for_sale && p.price > 0;
+            return (
+              <article
+                key={slug}
+                className={`relative flex flex-col overflow-hidden rounded-[2rem] p-7 sm:p-9 ${featured ? "bg-navy text-white" : slug === "career" ? "bg-brand-yellow text-navy-dark" : "bg-light text-navy-dark ring-1 ring-navy-100"}`}
+              >
+                {featured && <span className="absolute right-6 top-6 rounded-full bg-brand-yellow px-3 py-1 text-xs font-extrabold text-navy-dark">Paling laris</span>}
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${featured ? "bg-brand-yellow text-navy-dark" : "bg-navy text-brand-yellow"}`}>
+                  <Icon className="h-6 w-6" />
+                </span>
+                <p className={`mt-6 text-sm font-bold ${featured ? "text-brand-yellow" : "text-navy/60"}`}>Eduwikan {meta.short}</p>
+                <h3 className="mt-1 text-2xl font-extrabold tracking-tight">{p?.name ?? FALLBACK_NAME[slug]}</h3>
+                <p className={`mt-2 ${featured ? "text-white/70" : "text-navy-dark/70"}`}>{p?.tagline ?? FALLBACK_TAG[slug]}</p>
+                <ul className="mt-6 flex-1 space-y-2.5">
+                  {meta.points.map((pt) => (
+                    <li key={pt} className={`flex items-start gap-2.5 text-[15px] ${featured ? "text-white/85" : "text-navy-dark/85"}`}>
+                      <CheckCircle2 className={`mt-0.5 h-4.5 w-4.5 shrink-0 ${featured ? "text-brand-yellow" : "text-navy"}`} /> {pt}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8">
+                  {priced ? (
+                    <p className="text-3xl font-extrabold tracking-tight">
+                      {formatRupiah(p!.price)}
+                      <span className={`ml-1.5 text-sm font-semibold ${featured ? "text-white/50" : "text-navy-dark/50"}`}>{p!.access_days ? `/ ${p!.access_days} hari` : "sekali bayar"}</span>
+                    </p>
+                  ) : (
+                    <p className={`text-sm font-semibold ${featured ? "text-white/60" : "text-navy-dark/60"}`}>Sekali bayar, akses selamanya</p>
+                  )}
+                  <Link
+                    href="/dashboard/produk"
+                    className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-bold transition ${featured ? "bg-brand-yellow text-navy-dark hover:bg-white" : "bg-navy text-white hover:bg-navy-dark"}`}
+                  >
+                    <ShoppingBag className="h-4 w-4" /> Mulai Sekarang
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-6 text-center text-sm text-slate-500">Bayar pakai QRIS, transfer bank (Virtual Account), e-wallet, atau minimarket. Diproses aman lewat Xendit.</p>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* C. PROBLEM & SOLUTION                                                */
 /* ------------------------------------------------------------------ */
 const PROBLEMS = [
-  ["Bingung membuat CV yang ATS-friendly.", "CV udah dibikin rapi, tapi kok nggak pernah lolos screening?"],
-  ["Tidak tahu cara menjawab pertanyaan interview.", "Pas ditanya \"ceritakan tentang dirimu\", langsung blank."],
-  ["Kesulitan menyusun portfolio profesional.", "Punya banyak proyek, tapi bingung cara nampilinnya."],
-  ["Tidak tahu cara menulis cover letter.", "Nulis cover letter rasanya kayak nulis surat cinta yang kaku."],
-  ["Tidak punya sistem untuk tracking lamaran kerja.", "Udah apply ke mana aja? Lupa. Kapan interview? Juga lupa."],
+  ["Kerjaan Excel masih manual dan lama.", "Rekap data seharian, padahal harusnya bisa 10 menit pakai rumus."],
+  ["Nggak paham VLOOKUP, Pivot, dan rumus lainnya.", "Tiap ada tes Excel pas interview, langsung deg-degan."],
+  ["Keuangan usaha campur aduk sama uang pribadi.", "Jualan rame, tapi pas dicek kok nggak ada untungnya?"],
+  ["CV nggak pernah lolos screening.", "Udah apply puluhan lowongan, yang manggil interview nol."],
+  ["Blank pas ditanya HR atau user.", "Pas ditanya \"ceritakan tentang dirimu\", langsung bingung mulai dari mana."],
 ];
 
 export function ProblemSolution() {
@@ -170,11 +245,11 @@ export function ProblemSolution() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow>Kenapa Eduwikan Career</Eyebrow>
+            <Eyebrow>Kenapa Eduwikan</Eyebrow>
             <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">
-              Sudah Apply Banyak Lowongan, Tapi Masih Belum Dipanggil Interview?
+              Skill Kerja Masih Kurang, Tapi Bingung Mulai Belajar dari Mana?
             </h2>
-            <p className="mt-5 max-w-md text-lg text-slate-600">Tenang, kamu nggak sendirian. Ini hal-hal yang paling sering bikin pencari kerja mentok.</p>
+            <p className="mt-5 max-w-md text-lg text-slate-600">Tenang, kamu nggak sendirian. Ini masalah yang paling sering dialami anak muda, karyawan baru, dan pelaku usaha.</p>
           </div>
           <div className="space-y-3">
             {PROBLEMS.map(([title, quote], i) => (
@@ -193,10 +268,10 @@ export function ProblemSolution() {
           <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-yellow/20 blur-3xl" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
             <p className="text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-tight">
-              Eduwikan Career hadir untuk membantu kamu mempersiapkan <span className="text-brand-yellow">setiap tahap</span> perjalanan mencari kerja.
+              Eduwikan bantu kamu upgrade skill yang <span className="text-brand-yellow">beneran kepake</span> di dunia kerja dan usaha.
             </p>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {["CV ATS dua bahasa", "100+ pertanyaan interview", "Template portfolio", "Job tracker"].map((s) => (
+              {["Excel dari nol", "Template keuangan otomatis", "CV ATS dua bahasa", "100+ pertanyaan interview"].map((s) => (
                 <li key={s} className="flex items-center gap-2.5 rounded-2xl bg-white/[0.07] px-4 py-3 text-sm font-semibold ring-1 ring-white/10">
                   <Check className="h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={3} /> {s}
                 </li>
@@ -263,8 +338,8 @@ export function Features() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <Eyebrow>Fitur dan Isi Produk</Eyebrow>
-            <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Semua yang Kamu Butuhin Biar Siap Kerja</h2>
+            <Eyebrow>Isi Produk Career</Eyebrow>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Lagi Cari Kerja? Ini Isi Lengkap Paket Career</h2>
           </div>
           <p className="max-w-sm text-lg text-slate-600">Ada 4 modul yang saling nyambung, mulai dari nyiapin CV sampai mantau lamaran yang udah kamu kirim.</p>
         </div>
@@ -402,16 +477,16 @@ export function AppPreview() {
 /* ------------------------------------------------------------------ */
 export function HowItWorks() {
   const steps = [
-    { icon: UserPlus, title: "Daftar Akun", desc: "Buat akun Eduwikan Career." },
-    { icon: KeyRound, title: "Aktivasi Akses", desc: "Masuk menggunakan akun yang sudah mendapatkan akses produk." },
-    { icon: GraduationCap, title: "Mulai Belajar", desc: "Akses seluruh materi dan template." },
-    { icon: Rocket, title: "Siap Menghadapi Dunia Kerja", desc: "Gunakan tools untuk mempersiapkan kariermu." },
+    { icon: UserPlus, title: "Daftar Gratis", desc: "Bikin akun Eduwikan pakai email kamu." },
+    { icon: ShoppingBag, title: "Pilih & Bayar", desc: "Pilih produk, bayar pakai QRIS, transfer, atau e-wallet." },
+    { icon: KeyRound, title: "Langsung Kebuka", desc: "Begitu pembayaran masuk, produknya otomatis aktif di akunmu." },
+    { icon: Rocket, title: "Mulai Upgrade Skill", desc: "Belajar kapan aja, dari HP atau laptop." },
   ];
   return (
     <section id="cara-kerja" className="bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <Eyebrow>How It Works</Eyebrow>
-        <h2 className="mt-5 max-w-2xl text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Cuma 4 Langkah, Kamu Siap Kerja</h2>
+        <h2 className="mt-5 max-w-2xl text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Cuma 4 Langkah, Langsung Bisa Belajar</h2>
         <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           <div className="absolute left-0 right-0 top-7 hidden border-t-2 border-dashed border-navy-100 lg:block" aria-hidden="true" />
           {steps.map((s, i) => (
@@ -438,17 +513,19 @@ export function Audience() {
     [School, "Mahasiswa"],
     [GraduationCap, "Fresh Graduate"],
     [Search, "Job Seekers"],
+    [Briefcase, "Admin & Staf Kantor"],
+    [Store, "Pelaku UMKM"],
     [Repeat, "Career Switchers"],
-    [Users, "Internship Applicants"],
+    [Users, "Freelancer"],
   ];
   return (
     <section id="tentang" className="bg-light py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:px-8">
         <div>
           <Eyebrow>Tentang Kami</Eyebrow>
-          <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Cocok Buat Kamu yang Lagi Siap-Siap Masuk Dunia Kerja</h2>
+          <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Cocok Buat Kamu yang Mau Naik Level</h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">
-            Eduwikan itu tempat belajar buat anak muda Indonesia yang mau upgrade skill dan siap bersaing di dunia kerja. Di Eduwikan Career, semua yang kamu butuhin buat persiapan kerja udah kami kumpulin jadi satu.
+            Eduwikan itu tempat belajar buat anak muda Indonesia yang mau upgrade skill dan siap bersaing di dunia kerja. Mulai dari Excel, keuangan usaha, sampai persiapan karier, semuanya dijelasin pakai bahasa santai biar gampang dipraktekin.
           </p>
         </div>
         <ul className="flex flex-wrap gap-3">
@@ -481,7 +558,10 @@ export function Faq() {
           <div className="mt-8 rounded-3xl bg-light p-6">
             <p className="font-bold text-navy-dark">Pertanyaanmu belum kejawab?</p>
             <p className="mt-1 text-sm text-slate-500">Kirim aja ke kami, nanti dibalas secepatnya.</p>
-            <a href={`mailto:${CONTACT.email}`} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy hover:underline">
+            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center gap-2 text-sm font-bold text-navy hover:underline">
+              <MessageSquareText className="h-4 w-4" /> WhatsApp {CONTACT.whatsappLabel}
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className="mt-2 flex items-center gap-2 text-sm font-bold text-navy hover:underline">
               <Mail className="h-4 w-4" /> {CONTACT.email}
             </a>
           </div>
@@ -514,11 +594,11 @@ export function FinalCta() {
       <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full border-[48px] border-navy/[0.06]" />
       <div className="relative mx-auto max-w-5xl text-center">
         <LogoMark className="mx-auto h-20 w-20" />
-        <h2 className="mt-8 text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-navy-dark">Your Future Career Starts with Preparation.</h2>
-        <p className="mx-auto mt-6 max-w-xl text-lg font-medium text-navy-dark/75">Jangan tunggu sampai kesempatan datang. Persiapkan dirimu mulai hari ini bersama Eduwikan Career.</p>
-        <Link href="/register" className="mt-10 inline-flex h-14 items-center gap-2 rounded-2xl bg-navy px-8 text-base font-bold text-white shadow-card transition hover:bg-navy-dark">
-          Mulai Persiapan Sekarang <ArrowRight className="h-5 w-5" />
-        </Link>
+        <h2 className="mt-8 text-[clamp(2.4rem,6vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-navy-dark">Upgrade Your Skills, Upgrade Your Career.</h2>
+        <p className="mx-auto mt-6 max-w-xl text-lg font-medium text-navy-dark/75">Jangan tunggu sampai kesempatan datang. Mulai upgrade skill hari ini bareng Eduwikan.</p>
+        <a href="#produk" className="mt-10 inline-flex h-14 items-center gap-2 rounded-2xl bg-navy px-8 text-base font-bold text-white shadow-card transition hover:bg-navy-dark">
+          Pilih Produk Sekarang <ArrowRight className="h-5 w-5" />
+        </a>
       </div>
     </section>
   );
@@ -533,15 +613,15 @@ export function Footer() {
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-10 pt-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-2">
           <Logo light />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">Upgrade Your Skills, Upgrade Your Career. Teman persiapan kariermu, dari bikin CV sampai keterima kerja.</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">Upgrade Your Skills, Upgrade Your Career. Belajar Excel, keuangan, dan persiapan karier pakai bahasa santai.</p>
         </div>
         <div>
           <p className="text-sm font-bold text-white">Navigasi</p>
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
               ["#beranda", "Beranda"],
+              ["#produk", "Produk"],
               ["#fitur", "Fitur"],
-              ["#materi", "Materi"],
               ["#tentang", "Tentang Kami"],
               ["#faq", "FAQ"],
             ].map(([h, l]) => (
@@ -562,8 +642,18 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-brand-yellow">
+                <MessageSquareText className="h-4 w-4" /> WhatsApp {CONTACT.whatsappLabel}
+              </a>
+            </li>
+            <li>
               <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-brand-yellow">
                 <InstagramIcon /> {CONTACT.instagramHandle}
+              </a>
+            </li>
+            <li>
+              <a href={CONTACT.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-brand-yellow">
+                <Sparkles className="h-4 w-4" /> TikTok {CONTACT.instagramHandle}
               </a>
             </li>
             <li className="pt-2">
@@ -578,7 +668,7 @@ export function Footer() {
         EDUWIKAN
       </p>
       <div className="relative border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs lg:px-8">© {new Date().getFullYear()} Eduwikan Career. All rights reserved.</p>
+        <p className="mx-auto max-w-7xl px-5 py-6 text-xs lg:px-8">© {new Date().getFullYear()} Eduwikan. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -9,12 +9,17 @@ import {
   FolderOpen,
   LayoutDashboard,
   ListChecks,
+  Lock,
   LogOut,
   Mail,
   Menu,
   MessageSquareText,
   Presentation,
   ShieldCheck,
+  ShoppingBag,
+  Sheet,
+  Calculator,
+  Rocket,
   UserCircle,
   X,
   type LucideIcon,
@@ -28,24 +33,29 @@ import { Spinner } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { REMEMBER_KEY, SESSION_MARK_KEY } from "@/lib/session-flags";
 import { createClient } from "@/lib/supabase/client";
+import type { ProductSlug } from "@/lib/types";
 import { initials } from "@/lib/utils";
 import { MemberProvider, useMemberLoader } from "./member-context";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; sub?: boolean };
+type NavItem = { href: string; label: string; icon: LucideIcon; sub?: boolean; product?: ProductSlug; heading?: string };
 
 const NAV: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/dashboard/documents", label: "My Career Documents", icon: FolderOpen },
-  { href: "/dashboard/documents/cv-ats", label: "CV ATS", icon: FileText, sub: true },
-  { href: "/dashboard/documents/cover-letter", label: "Cover Letter", icon: FileSignature, sub: true },
-  { href: "/dashboard/documents/email-templates", label: "Email Templates", icon: Mail, sub: true },
-  { href: "/dashboard/documents/portfolio", label: "Portfolio", icon: Presentation, sub: true },
-  { href: "/dashboard/interview", label: "Interview Preparation", icon: MessageSquareText },
-  { href: "/dashboard/interview/questions", label: "Interview Questions", icon: ClipboardCheck, sub: true },
-  { href: "/dashboard/materials", label: "Materi & Panduan", icon: BookOpen },
-  { href: "/dashboard/tracker", label: "Job Tracker", icon: Briefcase },
-  { href: "/dashboard/checklist", label: "Career Checklist", icon: ListChecks },
-  { href: "/dashboard/account", label: "My Account", icon: UserCircle },
+  { href: "/dashboard", label: "Beranda", icon: LayoutDashboard },
+  { href: "/dashboard/produk", label: "Produk & Pembelian", icon: ShoppingBag },
+  { heading: "Excel", href: "/dashboard/excel", label: "Belajar Excel", icon: Sheet, product: "excel" },
+  { heading: "Accounting", href: "/dashboard/accounting", label: "Keuangan & Bisnis", icon: Calculator, product: "accounting" },
+  { heading: "Career", href: "/dashboard/career", label: "Ringkasan Karier", icon: Rocket, product: "career" },
+  { href: "/dashboard/documents", label: "My Career Documents", icon: FolderOpen, product: "career" },
+  { href: "/dashboard/documents/cv-ats", label: "CV ATS", icon: FileText, sub: true, product: "career" },
+  { href: "/dashboard/documents/cover-letter", label: "Cover Letter", icon: FileSignature, sub: true, product: "career" },
+  { href: "/dashboard/documents/email-templates", label: "Email Templates", icon: Mail, sub: true, product: "career" },
+  { href: "/dashboard/documents/portfolio", label: "Portfolio", icon: Presentation, sub: true, product: "career" },
+  { href: "/dashboard/interview", label: "Interview Preparation", icon: MessageSquareText, product: "career" },
+  { href: "/dashboard/interview/questions", label: "Interview Questions", icon: ClipboardCheck, sub: true, product: "career" },
+  { href: "/dashboard/materials", label: "Materi & Panduan", icon: BookOpen, product: "career" },
+  { href: "/dashboard/tracker", label: "Job Tracker", icon: Briefcase, product: "career" },
+  { href: "/dashboard/checklist", label: "Career Checklist", icon: ListChecks, product: "career" },
+  { heading: "Akun", href: "/dashboard/account", label: "My Account", icon: UserCircle },
 ];
 
 export function DashboardShell({ children }: { children: ReactNode }) {
@@ -105,17 +115,21 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
         {NAV.map((item) => {
           const active = isActive(item.href);
+          const locked = item.product ? !state.access[item.product] : false;
           return (
+            <div key={item.href}>
+            {item.heading && <p className="mb-1 mt-4 px-3 text-[11px] font-bold uppercase tracking-wider text-white/35">{item.heading}</p>}
             <Link
-              key={item.href}
               href={item.href}
               className={`flex items-center gap-3 rounded-xl text-sm transition ${item.sub ? "py-2 pl-9 pr-3 text-[13px]" : "px-3 py-2.5 font-medium"} ${
                 active ? "bg-white/10 font-semibold text-white" : "text-white/65 hover:bg-white/5 hover:text-white"
               }`}
             >
               <item.icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-brand-yellow" : ""} ${item.sub ? "h-4 w-4" : ""}`} />
-              {item.label}
+              <span className="flex-1">{item.label}</span>
+              {locked && !item.sub && <Lock className="h-3.5 w-3.5 text-white/35" />}
             </Link>
+            </div>
           );
         })}
         {state.role === "admin" && (
@@ -151,7 +165,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <Link href="/dashboard/account" className="flex items-center gap-3">
               <span className="hidden text-right sm:block">
                 <span className="block text-sm font-semibold text-navy-dark">{name}</span>
-                <span className="block text-xs text-slate-500">{state.role === "admin" ? "Administrator" : state.hasAccess ? "Member aktif" : "Akses belum aktif"}</span>
+                <span className="block text-xs text-slate-500">{state.role === "admin" ? "Administrator" : `${Object.values(state.access).filter(Boolean).length} dari 3 produk`}</span>
               </span>
               {state.profile?.avatar_url ? (
                 <Image src={state.profile.avatar_url} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" unoptimized />

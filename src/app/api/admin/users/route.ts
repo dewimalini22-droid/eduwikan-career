@@ -13,7 +13,8 @@ export async function POST(request: NextRequest) {
   const password = String(body?.password ?? "");
   const fullName = String(body?.full_name ?? "").trim();
   const role = body?.role === "admin" ? "admin" : "member";
-  const activate = Boolean(body?.activate);
+  const VALID = ["excel", "accounting", "career"];
+  const products: string[] = Array.isArray(body?.products) ? body.products.filter((x: unknown) => typeof x === "string" && VALID.includes(x)) : [];
   const expiresAt = body?.expires_at ? new Date(body.expires_at).toISOString() : null;
 
   if (!EMAIL_RE.test(email)) return NextResponse.json({ error: "Email tidak valid." }, { status: 400 });
@@ -38,14 +39,18 @@ export async function POST(request: NextRequest) {
   const uid = data.user.id;
   // trigger handle_new_user sudah membuat baris default; perbarui sesuai input admin
   await admin.from("user_roles").upsert({ user_id: uid, role });
-  if (activate) {
-    await admin.from("memberships").upsert({
-      user_id: uid,
-      status: "active",
-      activated_at: new Date().toISOString(),
-      activated_by: guard.userId,
-      expires_at: expiresAt,
-    });
+  if (products.length) {
+    await admin.from("product_access").upsert(
+      products.map((product) => ({
+        user_id: uid,
+        product,
+        status: "active",
+        source: "admin",
+        activated_at: new Date().toISOString(),
+        activated_by: guard.userId,
+        expires_at: expiresAt,
+      })),
+    );
   }
   await admin.from("activity_logs").insert({ user_id: guard.userId, action: "admin_create_user", detail: { title: email } });
 

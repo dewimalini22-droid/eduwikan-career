@@ -1,6 +1,6 @@
-# Eduwikan Career
+# Eduwikan
 
-Platform persiapan karier: landing page, aplikasi member (Supabase Auth), dashboard, dokumen karier, Interview Preparation, Job Application Tracker, Career Checklist, My Account, dan Admin Dashboard dengan role-based access.
+Platform belajar dengan 3 produk yang dijual terpisah: **Excel** (Belajar Excel dari 0), **Accounting** (Template Keuangan & Bisnis), dan **Career** (CV & Persiapan Karier). Satu akun, akses per produk, pembayaran otomatis lewat Xendit, plus Admin Dashboard dengan role-based access.
 
 **Teknologi:** Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Auth, Postgres + RLS, Storage) · TypeScript
 
@@ -10,6 +10,8 @@ Platform persiapan karier: landing page, aplikasi member (Supabase Auth), dashbo
 2. Buka **SQL Editor**, jalankan isi file berikut secara berurutan:
    - `supabase/migrations/20261204000000_init.sql` (tabel, fungsi, trigger, RLS, bucket storage)
    - `supabase/seed.sql` (kategori, daftar dokumen, 6 materi panduan, 32 pertanyaan interview)
+   - `supabase/migrations/20261205000000_products.sql` (3 produk, akses per produk, order pembayaran)
+   - `supabase/seed_products.sql` (modul & template awal Excel dan Accounting)
 3. **Authentication > URL Configuration**
    - Site URL: URL website kamu (mis. `https://career.eduwikan.id`, atau `http://localhost:3000` saat development)
    - Redirect URLs: tambahkan `https://DOMAIN-KAMU/auth/callback` dan `http://localhost:3000/auth/callback`
@@ -35,11 +37,20 @@ update public.user_roles set role = 'admin'
 
 Login ulang, menu **Admin Dashboard** muncul di sidebar (`/admin`).
 
-## 4. Alur akses member
+## 4. Produk, pembayaran, dan akses
 
-- User baru otomatis berstatus **akses belum aktif** (tidak ada akses premium otomatis).
-- Admin mengaktifkan akses di **Admin > Pengguna** (tombol *Aktifkan* atau *Edit* untuk atur paket, masa berlaku, catatan order).
-- Materi, template, pertanyaan interview, tracker, dan checklist hanya bisa dibuka member dengan akses aktif. Ini dijaga oleh RLS di database, bukan hanya di tampilan.
+- User baru belum punya produk apa pun. Tiap produk dibuka terpisah (tabel `product_access`): beli Excel, Accounting dan Career tetap kekunci.
+- **Admin > Produk & Harga**: isi harga, centang *Jual online* supaya tombol **Beli** muncul. Kalau belum dicentang, tombol diarahkan ke WhatsApp admin.
+- Alur bayar: user klik Beli → server bikin order + invoice Xendit (`/api/checkout`) → user bayar di halaman Xendit (QRIS, VA, e-wallet, retail) → Xendit memanggil `/api/webhooks/xendit` → server cek `x-callback-token`, ambil ulang invoice dari API Xendit, lalu fungsi DB `mark_order_paid` menandai order lunas dan membuka produknya.
+- Admin tetap bisa buka/cabut akses manual per produk di **Admin > Pengguna > Edit** (misalnya bayar transfer).
+- Semua konten dijaga RLS: dokumen & materi per kolom `product`, file storage per folder `<produk>/...`, fitur karier (pertanyaan interview, tracker, checklist) butuh produk `career`.
+
+### Menyambungkan Xendit
+
+1. Daftar dan verifikasi bisnis di https://dashboard.xendit.co.
+2. **Settings > API Keys**: buat secret key dengan izin *Write* untuk Money-In → isi `XENDIT_SECRET_KEY` di Vercel.
+3. **Settings > Webhooks**: salin *Webhook verification token* → isi `XENDIT_CALLBACK_TOKEN`. Di bagian **Invoices paid**, isi URL `https://DOMAIN-KAMU/api/webhooks/xendit`.
+4. Tes dulu pakai mode Test (`xnd_development_...`), baru ganti ke key Live.
 
 ## 5. Mengunggah file template
 

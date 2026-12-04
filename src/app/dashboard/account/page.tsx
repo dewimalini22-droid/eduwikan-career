@@ -1,20 +1,21 @@
 "use client";
 
-import { BadgeCheck, Camera, Clock, KeyRound, ShieldAlert, UserCircle } from "lucide-react";
+import { BadgeCheck, Camera, KeyRound, Lock, UserCircle } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
 import { PasswordInput } from "@/components/auth/password-input";
-import { useMember } from "@/components/dashboard/member-context";
+import { isAccessActive, useMember } from "@/components/dashboard/member-context";
+import { PRODUCT_META, PRODUCT_ORDER } from "@/lib/constants";
 import { Badge, Button, Card, Field, Input, PageHeader } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { logActivity } from "@/lib/progress";
 import { createClient } from "@/lib/supabase/client";
 import { formatDate, friendlyAuthError, initials } from "@/lib/utils";
 
-const STATUS_LABEL = { active: "Aktif", inactive: "Belum aktif", expired: "Kedaluwarsa", suspended: "Ditangguhkan" } as const;
 
 export default function AccountPage() {
-  const { user, profile, membership, role, hasAccess, refresh } = useMember();
+  const { user, profile, accessRows, access, products, role, refresh } = useMember();
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(profile?.full_name ?? "");
@@ -87,7 +88,7 @@ export default function AccountPage() {
   }
 
   const displayName = profile?.full_name || user.email || "";
-  const status = membership?.status ?? "inactive";
+  const ownedCount = Object.values(access).filter(Boolean).length;
 
   return (
     <div className="animate-fade-up">
@@ -109,7 +110,7 @@ export default function AccountPage() {
           <p className="text-sm text-slate-500">{user.email}</p>
           <div className="mt-3 flex justify-center gap-2">
             <Badge tone={role === "admin" ? "purple" : "navy"}>{role === "admin" ? "Admin" : "Member"}</Badge>
-            <Badge tone={hasAccess ? "green" : "yellow"}>{hasAccess ? "Akses aktif" : "Akses belum aktif"}</Badge>
+            <Badge tone={ownedCount ? "green" : "yellow"}>{ownedCount} produk</Badge>
           </div>
           {uploading && <p className="mt-3 text-xs text-slate-500">Mengunggah foto...</p>}
           <p className="mt-6 text-xs text-slate-400">Bergabung {formatDate(profile?.created_at)}</p>
@@ -117,27 +118,38 @@ export default function AccountPage() {
 
         <div className="space-y-6 lg:col-span-2">
           <Card className="p-6">
-            <div className="flex items-center gap-2">
-              {hasAccess ? <BadgeCheck className="h-5 w-5 text-emerald-600" /> : <ShieldAlert className="h-5 w-5 text-amber-600" />}
-              <h2 className="font-bold text-navy-dark">Status Akses Membership</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-bold text-navy-dark">Produk Kamu</h2>
+              <Link href="/dashboard/produk" className="text-sm font-semibold text-navy hover:underline">
+                Riwayat pembayaran
+              </Link>
             </div>
-            <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl bg-light p-4">
-                <dt className="text-xs text-slate-500">Status</dt>
-                <dd className="mt-1 font-bold text-navy-dark">{role === "admin" ? "Admin (akses penuh)" : STATUS_LABEL[status]}</dd>
-              </div>
-              <div className="rounded-xl bg-light p-4">
-                <dt className="text-xs text-slate-500">Paket</dt>
-                <dd className="mt-1 font-bold text-navy-dark">{membership?.plan ?? "-"}</dd>
-              </div>
-              <div className="rounded-xl bg-light p-4">
-                <dt className="flex items-center gap-1 text-xs text-slate-500">
-                  <Clock className="h-3 w-3" /> Berlaku hingga
-                </dt>
-                <dd className="mt-1 font-bold text-navy-dark">{status === "active" ? (membership?.expires_at ? formatDate(membership.expires_at) : "Selamanya") : "-"}</dd>
-              </div>
-            </dl>
-            {!hasAccess && <p className="mt-4 text-sm text-slate-500">Akses bakal diaktifin admin Eduwikan setelah pembelianmu dicek.</p>}
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+              {PRODUCT_ORDER.map((slug) => {
+                const row = accessRows.find((r) => r.product === slug);
+                const on = access[slug];
+                const name = products.find((p) => p.slug === slug)?.name ?? PRODUCT_META[slug].short;
+                return (
+                  <li key={slug} className={`rounded-xl p-4 ${on ? "bg-emerald-50" : "bg-light"}`}>
+                    <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                      {on ? <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" /> : <Lock className="h-3.5 w-3.5" />} {PRODUCT_META[slug].emoji} {PRODUCT_META[slug].short}
+                    </p>
+                    <p className="mt-1 text-sm font-bold text-navy-dark">{name}</p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {role === "admin" && !row
+                        ? "Akses admin"
+                        : on
+                          ? row?.expires_at
+                            ? `Aktif s/d ${formatDate(row.expires_at)}`
+                            : "Aktif selamanya"
+                          : row && !isAccessActive(row)
+                            ? "Udah habis"
+                            : "Belum dibeli"}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
           </Card>
 
           <Card className="p-6">

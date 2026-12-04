@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowLeft, CheckCircle2, Clock } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Lock } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AccessGate } from "@/components/dashboard/access-gate";
 import { SimpleMarkdown } from "@/components/dashboard/markdown";
 import { useMember } from "@/components/dashboard/member-context";
-import { Button, Card, Spinner } from "@/components/ui/primitives";
+import { Button, ButtonLink, Card, Spinner } from "@/components/ui/primitives";
+import { PRODUCT_META } from "@/lib/constants";
 import { useToast } from "@/components/ui/toast";
 import { logActivity, setCompleted, trackOpen } from "@/lib/progress";
 import { createClient } from "@/lib/supabase/client";
@@ -15,14 +15,13 @@ import type { LearningMaterial } from "@/lib/types";
 
 export default function MaterialDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { user, hasAccess } = useMember();
+  const { user } = useMember();
   const toast = useToast();
   const [item, setItem] = useState<LearningMaterial | null | undefined>(undefined);
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (!hasAccess) return;
     const supabase = createClient();
     (async () => {
       const { data } = await supabase.from("learning_materials").select("*").eq("slug", slug).maybeSingle();
@@ -33,7 +32,7 @@ export default function MaterialDetailPage() {
         setDone(!!p?.completed);
       }
     })();
-  }, [slug, hasAccess, user.id]);
+  }, [slug, user.id]);
 
   async function toggle() {
     if (!item) return;
@@ -50,14 +49,26 @@ export default function MaterialDetailPage() {
 
   return (
     <div className="animate-fade-up">
-      <Link href="/dashboard/materials" className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-navy">
+      <Link
+        href={item && item.product !== "career" ? PRODUCT_META[item.product].href : "/dashboard/materials"}
+        className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-navy"
+      >
         <ArrowLeft className="h-4 w-4" /> Semua materi
       </Link>
-      <AccessGate>
+      <>
         {item === undefined ? (
           <Spinner />
         ) : item === null ? (
-          <p className="text-slate-500">Materinya nggak ketemu.</p>
+          <div className="flex flex-col items-center rounded-2xl border border-dashed border-navy-100 bg-white px-6 py-16 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy text-brand-yellow">
+              <Lock className="h-6 w-6" />
+            </span>
+            <p className="mt-5 text-lg font-bold text-navy-dark">Materi ini kekunci atau udah nggak ada</p>
+            <p className="mt-2 max-w-md text-sm text-slate-500">Materi cuma bisa dibuka sama pemilik produknya. Cek produk mana yang udah kamu punya ya.</p>
+            <ButtonLink href="/dashboard/produk" className="mt-6">
+              Lihat Produk
+            </ButtonLink>
+          </div>
         ) : (
           <Card className="mx-auto max-w-3xl p-6 sm:p-10">
             <p className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
@@ -74,7 +85,7 @@ export default function MaterialDetailPage() {
             </div>
           </Card>
         )}
-      </AccessGate>
+      </>
     </div>
   );
 }

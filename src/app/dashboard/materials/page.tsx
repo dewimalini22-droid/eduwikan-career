@@ -18,7 +18,7 @@ export default function MaterialsPage() {
     if (!hasAccess) return;
     const supabase = createClient();
     Promise.all([
-      supabase.from("learning_materials").select("id,slug,title,summary,read_minutes,sort_order,category_id,is_published,content").order("sort_order"),
+      supabase.from("learning_materials").select("id,slug,title,summary,read_minutes,sort_order,category_id,is_published,content,product").eq("product", "career").order("sort_order"),
       supabase.from("user_progress").select("item_id").eq("user_id", user.id).eq("item_type", "material").eq("completed", true),
     ]).then(([m, p]) => {
       setItems((m.data ?? []) as LearningMaterial[]);

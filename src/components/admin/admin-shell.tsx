@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowLeft, FolderCog, LayoutDashboard, LogOut, Menu, Users, X } from "lucide-react";
+import { Activity, ArrowLeft, FolderCog, LayoutDashboard, LogOut, Menu, Package, Receipt, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -12,6 +12,8 @@ import { createClient } from "@/lib/supabase/client";
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/users", label: "Pengguna", icon: Users },
+  { href: "/admin/products", label: "Produk & Harga", icon: Package },
+  { href: "/admin/orders", label: "Pembayaran", icon: Receipt },
   { href: "/admin/materials", label: "Materi & File", icon: FolderCog },
   { href: "/admin/activity", label: "Aktivitas", icon: Activity },
 ];
@@ -89,7 +91,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <button className="rounded-lg p-2 text-navy lg:hidden" onClick={() => setOpen(true)} aria-label="Buka menu">
               <Menu className="h-5 w-5" />
             </button>
-            <p className="text-sm font-semibold text-navy-dark">Eduwikan Career · Admin</p>
+            <p className="text-sm font-semibold text-navy-dark">Eduwikan · Admin</p>
             <p className="hidden text-sm text-slate-500 sm:block">{state.profile?.full_name || state.user.email}</p>
           </header>
           <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">{children}</main>
