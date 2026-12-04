@@ -1,7 +1,7 @@
-import { BookOpen, Briefcase, CalendarClock, CheckCircle2, FileText, LayoutDashboard, ListChecks, MessageSquareText, Presentation } from "lucide-react";
+import { Briefcase, Calculator, CheckCircle2, FileText, HandCoins, LayoutDashboard, Lock, Play, Sheet, Video } from "lucide-react";
 import { LogoMark } from "@/components/brand/logo";
 
-/** Mockup visual dashboard (ilustrasi statis untuk landing page). */
+/** Mockup visual dashboard (ilustrasi statis untuk landing page): semua produk dalam 1 aplikasi. */
 export function DashboardMockup({ detailed = false }: { detailed?: boolean }) {
   return (
     <div className="relative w-full overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card" aria-hidden="true">
@@ -18,17 +18,18 @@ export function DashboardMockup({ detailed = false }: { detailed?: boolean }) {
             <span className="text-[11px] font-bold text-white">EDUWIKAN</span>
           </div>
           {[
-            [LayoutDashboard, "Dashboard", true],
-            [FileText, "CV ATS"],
-            [Presentation, "Portfolio"],
-            [MessageSquareText, "Interview"],
-            [Briefcase, "Job Tracker"],
-            [ListChecks, "Checklist"],
-          ].map(([Icon, label, active]) => {
+            [LayoutDashboard, "Beranda", true],
+            [Sheet, "Excel"],
+            [Calculator, "Accounting"],
+            [Briefcase, "Career"],
+            [Video, "Kelas Interaktif", false, true],
+            [HandCoins, "Affiliate"],
+          ].map(([Icon, label, active, soon]) => {
             const I = Icon as typeof FileText;
             return (
               <div key={label as string} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ${active ? "bg-white/10 font-semibold text-white" : ""}`}>
-                <I className={`h-3.5 w-3.5 ${active ? "text-brand-yellow" : ""}`} /> {label as string}
+                <I className={`h-3.5 w-3.5 ${active ? "text-brand-yellow" : ""}`} /> <span className="flex-1">{label as string}</span>
+                {soon && <span className="rounded bg-brand-yellow px-1 text-[7px] font-extrabold text-navy">SOON</span>}
               </div>
             );
           })}
@@ -38,46 +39,46 @@ export function DashboardMockup({ detailed = false }: { detailed?: boolean }) {
             <p className="text-[10px] text-slate-400">Welcome back,</p>
             <p className="text-sm font-bold text-navy-dark">Nadia Putri 👋</p>
           </div>
-          <div className="rounded-xl bg-navy p-3 text-white">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold">Progress Career Preparation</span>
-              <span className="font-bold text-brand-yellow">72%</span>
-            </div>
-            <div className="mt-2 h-2 rounded-full bg-white/15">
-              <div className="h-2 w-[72%] rounded-full bg-brand-yellow" />
-            </div>
-          </div>
           <div className="grid grid-cols-3 gap-2">
             {[
-              ["Total Lamaran", "24", Briefcase],
-              ["Interview", "3", CalendarClock],
-              ["Materi Selesai", "18", BookOpen],
-            ].map(([label, value, Icon]) => {
+              [Sheet, "Excel", 64, false],
+              [Calculator, "Accounting", 0, true],
+              [Briefcase, "Career", 72, false],
+            ].map(([Icon, label, pct, locked]) => {
               const I = Icon as typeof FileText;
               return (
-                <div key={label as string} className="rounded-xl border border-navy-100/70 p-2.5">
-                  <I className="h-3.5 w-3.5 text-navy" />
-                  <p className="mt-1.5 text-base font-extrabold text-navy-dark">{value as string}</p>
-                  <p className="text-[9px] text-slate-500">{label as string}</p>
+                <div key={label as string} className={`rounded-xl p-2.5 ${locked ? "border border-dashed border-navy-100 bg-light" : "bg-navy text-white"}`}>
+                  <div className="flex items-center justify-between">
+                    <I className={`h-3.5 w-3.5 ${locked ? "text-slate-400" : "text-brand-yellow"}`} />
+                    {locked ? <Lock className="h-3 w-3 text-slate-400" /> : <span className="text-[10px] font-bold text-brand-yellow">{pct as number}%</span>}
+                  </div>
+                  <p className={`mt-1.5 text-[11px] font-bold ${locked ? "text-slate-500" : ""}`}>{label as string}</p>
+                  {locked ? (
+                    <p className="mt-1 text-[9px] font-semibold text-navy">Beli buat buka</p>
+                  ) : (
+                    <div className="mt-1.5 h-1.5 rounded-full bg-white/15">
+                      <div className="h-1.5 rounded-full bg-brand-yellow" style={{ width: `${pct}%` }} />
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="rounded-xl border border-navy-100/70 p-2.5">
-              <p className="mb-1.5 text-[10px] font-bold text-navy-dark">Jadwal Interview</p>
-              {[
-                ["PT Maju Jaya", "Sen, 10:00"],
-                ["Bank Nusantara", "Rab, 14:00"],
-              ].map(([c, t]) => (
-                <div key={c} className="flex items-center justify-between border-t border-navy-100/50 py-1 text-[10px] first:border-0">
-                  <span className="truncate text-slate-600">{c}</span>
-                  <span className="whitespace-nowrap rounded bg-yellow-50 px-1.5 font-semibold text-[#8a6a00]">{t}</span>
+              <p className="mb-1.5 text-[10px] font-bold text-navy-dark">Lanjut Belajar</p>
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-12 items-center justify-center rounded-md bg-navy">
+                  <Play className="h-3 w-3 fill-brand-yellow text-brand-yellow" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-[10px] font-semibold text-navy-dark">Video 3: IF dan Logika</p>
+                  <p className="text-[9px] text-slate-400">Video Excel Rumus dari 0</p>
                 </div>
-              ))}
+              </div>
             </div>
             <div className="rounded-xl border border-navy-100/70 p-2.5">
-              <p className="mb-1.5 text-[10px] font-bold text-navy-dark">Checklist Persiapan</p>
+              <p className="mb-1.5 text-[10px] font-bold text-navy-dark">Checklist Karier</p>
               {["CV ATS final", "Riset perusahaan", "Latihan STAR"].map((c, i) => (
                 <div key={c} className="flex items-center gap-1.5 py-0.5 text-[10px] text-slate-600">
                   <CheckCircle2 className={`h-3 w-3 ${i < 2 ? "text-emerald-500" : "text-slate-300"}`} /> {c}
@@ -87,9 +88,9 @@ export function DashboardMockup({ detailed = false }: { detailed?: boolean }) {
           </div>
           {detailed && (
             <div className="rounded-xl border border-navy-100/70 p-2.5">
-              <p className="mb-2 text-[10px] font-bold text-navy-dark">Shortcut Template</p>
+              <p className="mb-2 text-[10px] font-bold text-navy-dark">Template Favorit</p>
               <div className="flex flex-wrap gap-1.5">
-                {["CV ATS ID", "CV ATS EN", "Cover Letter", "Portfolio PPTX", "Body Email"].map((t) => (
+                {["Template Admin", "Laporan Laba Rugi", "Arus Kas UMKM", "CV ATS ID", "Portfolio PPTX"].map((t) => (
                   <span key={t} className="rounded-md bg-light px-2 py-1 text-[9px] font-semibold text-navy">
                     {t}
                   </span>

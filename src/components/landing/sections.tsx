@@ -1,19 +1,18 @@
 import {
   ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Briefcase,
   Calculator,
-  CalendarClock,
   Check,
   CheckCircle2,
   ChevronDown,
-  ClipboardList,
   FileText,
   GraduationCap,
+  HandCoins,
   KeyRound,
   Mail,
   MessageSquareText,
+  Play,
   Repeat,
   Rocket,
   School,
@@ -24,6 +23,7 @@ import {
   Store,
   UserPlus,
   Users,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -110,21 +110,23 @@ export function Hero() {
             <span className="text-brand-yellow">Karier Ikut Naik.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
-            Belajar Excel dari nol, template keuangan yang tinggal pakai, sampai persiapan CV dan interview. Bahasa santai, harga masuk akal, dan aksesnya buat kamu selamanya.
+            Belajar Excel dari nol, akuntansi dan template laporan keuangan, sampai persiapan CV dan interview. Semuanya ada di 1 aplikasi, pakai bahasa santai, dan aksesnya buat kamu selamanya.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#produk" className={buttonClass("primary", "lg", "!h-14 !rounded-2xl !px-7 text-base")}>
               Lihat 3 Produknya <ArrowRight className="h-5 w-5" />
             </a>
-            <Link href="/register" className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 text-base font-semibold text-white transition hover:bg-white/10">
-              Daftar Gratis
-            </Link>
+            <a href="#materi" className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 text-base font-semibold text-white transition hover:bg-white/10">
+              Lihat Isi Aplikasi
+            </a>
           </div>
           <ul className="mt-12 flex flex-wrap gap-2.5">
             {[
               [Sheet, "Excel"],
               [Calculator, "Accounting"],
               [Briefcase, "Career"],
+              [Video, "Kelas Interaktif (soon)"],
+              [HandCoins, "Affiliate"],
             ].map(([Icon, label]) => {
               const I = Icon as LucideIcon;
               return (
@@ -147,8 +149,8 @@ export function Hero() {
               <BadgeCheck className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-xs font-semibold opacity-70">Kabar baik!</p>
-              <p className="text-sm font-extrabold">Lolos ke tahap interview</p>
+              <p className="text-xs font-semibold opacity-70">Progress naik!</p>
+              <p className="text-sm font-extrabold">Modul VLOOKUP selesai</p>
             </div>
           </div>
         </div>
@@ -271,7 +273,7 @@ export function ProblemSolution() {
               Eduwikan bantu kamu upgrade skill yang <span className="text-brand-yellow">beneran kepake</span> di dunia kerja dan usaha.
             </p>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {["Excel dari nol", "Template keuangan otomatis", "CV ATS dua bahasa", "100+ pertanyaan interview"].map((s) => (
+              {["Excel dari nol + video", "Akuntansi & template laporan", "CV ATS & 100+ soal interview", "Semua dalam 1 aplikasi"].map((s) => (
                 <li key={s} className="flex items-center gap-2.5 rounded-2xl bg-white/[0.07] px-4 py-3 text-sm font-semibold ring-1 ring-white/10">
                   <Check className="h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={3} /> {s}
                 </li>
@@ -285,33 +287,35 @@ export function ProblemSolution() {
 }
 
 /* ------------------------------------------------------------------ */
-/* D. FITUR & ISI PRODUK — bento grid                                   */
+/* D. SEMUA DALAM 1 APLIKASI — bento grid                               */
 /* ------------------------------------------------------------------ */
-type Module = { no: string; icon: LucideIcon; title: string; desc: string; items: string[] };
+type AppBlock = { icon: LucideIcon; tag: string; title: string; desc: string; items: string[] };
 
-const MODULES: Module[] = [
-  { no: "01", icon: FileText, title: "Career Document Kit", desc: "Tinggal edit, langsung kirim. Nggak perlu mulai dari nol.", items: ["CV ATS Bahasa Indonesia", "CV ATS Bahasa Inggris", "CV ATS Magang", "Cover Letter Bahasa Indonesia dan Inggris", "Body Email Lamaran Kerja", "Surat Lamaran Kerja Formal", "Template Portfolio PPTX"] },
-  { no: "02", icon: MessageSquareText, title: "Interview Preparation", desc: "Biar nggak blank pas ditanya HR atau user.", items: ["100+ Pertanyaan dan Jawaban Wawancara Kerja", "HR Interview Questions", "User Interview Questions", "Behavioral Interview", "STAR Method", "Tips menghadapi pertanyaan sulit", "Checklist sebelum dan sesudah interview"] },
-  { no: "03", icon: ClipboardList, title: "Career Management Tools", desc: "Biar proses cari kerjamu rapi dan nggak ada yang kelewat.", items: ["Job Application Tracker", "Job Interview Tracker", "To Do List Keterima Kerja", "Company Research Checklist", "Career Preparation Checklist"] },
-  { no: "04", icon: GraduationCap, title: "Career Development", desc: "Bekal praktis sebelum dan sesudah kamu keterima kerja.", items: ["Panduan membuat CV profesional", "Panduan membuat portfolio", "Panduan menghadapi interview", "Tips komunikasi profesional", "Persiapan memasuki dunia kerja"] },
-];
+const BLOCKS: Record<"excel" | "accounting" | "career", AppBlock> = {
+  excel: {
+    icon: Sheet,
+    tag: "Excel & Template Admin",
+    title: "Jago Excel dari 0",
+    desc: "Belajar lewat modul dan video, terus langsung praktik pakai template admin.",
+    items: ["Modul Excel", "Modul Admin", "Video Excel Rumus dari 0", "Video Excel Tes Admin", "Template Admin", "Ikuti Sertifikat Tes Excel"],
+  },
+  accounting: {
+    icon: Calculator,
+    tag: "Accounting & Template Laporan Keuangan",
+    title: "Paham Akuntansi, Laporan Rapi",
+    desc: "Dari jurnal sampai laporan keuangan, lengkap sama latihan dan pembahasannya.",
+    items: ["Modul Akuntansi Jasa", "Modul Akuntansi Dagang", "Modul Akuntansi Manufaktur", "Analisis Latihan Jurnal Akuntansi Jasa", "Analisis Latihan Akuntansi Dagang", "Analisis Latihan Akuntansi Manufaktur", "Template Laporan Keuangan & UMKM"],
+  },
+  career: {
+    icon: Briefcase,
+    tag: "Berkas Lengkap Career",
+    title: "Siap Lamar Kerja",
+    desc: "Semua yang kamu butuhin dari nyiapin CV sampai mantau lamaran.",
+    items: ["CV ATS Indonesia, Inggris & Magang", "Cover Letter & Body Email Lamaran", "Template Portfolio PPTX", "100+ Pertanyaan Interview + Jawaban", "STAR Method & Tips Interview", "Job Application Tracker", "Career Checklist"],
+  },
+};
 
-function ModuleHead({ m, dark = false }: { m: Module; dark?: boolean }) {
-  return (
-    <div className="flex items-start justify-between gap-4">
-      <div>
-        <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${dark ? "bg-brand-yellow text-navy-dark" : "bg-navy text-brand-yellow"}`}>
-          <m.icon className="h-6 w-6" />
-        </span>
-        <h3 className={`mt-5 text-2xl font-extrabold tracking-tight ${dark ? "text-white" : "text-navy-dark"}`}>{m.title}</h3>
-        <p className={`mt-1.5 ${dark ? "text-white/70" : "text-slate-500"}`}>{m.desc}</p>
-      </div>
-      <span className={`text-sm font-extrabold ${dark ? "text-white/30" : "text-navy/25"}`}>{m.no}</span>
-    </div>
-  );
-}
-
-function ModuleList({ items, dark = false, cols = false }: { items: string[]; dark?: boolean; cols?: boolean }) {
+function BlockList({ items, dark = false, cols = false }: { items: string[]; dark?: boolean; cols?: boolean }) {
   return (
     <ul className={`mt-6 grid gap-2 ${cols ? "sm:grid-cols-2" : ""}`}>
       {items.map((i) => (
@@ -323,85 +327,73 @@ function ModuleList({ items, dark = false, cols = false }: { items: string[]; da
   );
 }
 
-function LearnMore({ dark = false }: { dark?: boolean }) {
+function BlockHead({ b, dark = false, yellow = false }: { b: AppBlock; dark?: boolean; yellow?: boolean }) {
   return (
-    <Link href="/register" className={`mt-7 inline-flex items-center gap-1.5 self-start rounded-full px-4 py-2 text-sm font-bold transition ${dark ? "bg-white text-navy hover:bg-brand-yellow" : "bg-navy text-white hover:bg-navy-dark"}`}>
-      Pelajari Selengkapnya <ArrowUpRight className="h-4 w-4" />
-    </Link>
+    <div>
+      <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${dark ? "bg-brand-yellow text-navy-dark" : "bg-navy text-brand-yellow"}`}>
+        <b.icon className="h-6 w-6" />
+      </span>
+      <p className={`mt-5 text-sm font-bold ${dark ? "text-brand-yellow" : yellow ? "text-navy-dark/60" : "text-navy/60"}`}>{b.tag}</p>
+      <h3 className={`mt-1 text-2xl font-extrabold tracking-tight ${dark ? "text-white" : "text-navy-dark"}`}>{b.title}</h3>
+      <p className={`mt-1.5 ${dark ? "text-white/70" : yellow ? "text-navy-dark/70" : "text-slate-500"}`}>{b.desc}</p>
+    </div>
   );
 }
 
 export function Features() {
-  const [doc, interview, tools, dev] = MODULES;
+  const { excel, accounting, career } = BLOCKS;
   return (
     <section id="materi" className="bg-light py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <Eyebrow>Isi Produk Career</Eyebrow>
-            <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Lagi Cari Kerja? Ini Isi Lengkap Paket Career</h2>
+            <Eyebrow>Isi Aplikasi Eduwikan</Eyebrow>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Semua Fitur, Cukup dalam 1 Aplikasi</h2>
           </div>
-          <p className="max-w-sm text-lg text-slate-600">Ada 4 modul yang saling nyambung, mulai dari nyiapin CV sampai mantau lamaran yang udah kamu kirim.</p>
+          <p className="max-w-sm text-lg text-slate-600">Belajar Excel, akuntansi, sampai persiapan karier, semuanya dari satu akun. Nggak perlu pindah-pindah aplikasi.</p>
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-6">
-          {/* 01 — besar */}
-          <article className="relative flex flex-col overflow-hidden rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-4 lg:row-span-2">
-            <ModuleHead m={doc} />
-            <div className="grid flex-1 gap-8 md:grid-cols-[1fr_auto]">
-              <div className="flex flex-col">
-                <ModuleList items={doc.items} />
-                <LearnMore />
+          {/* Excel — besar, navy */}
+          <article className="relative flex flex-col overflow-hidden rounded-[2rem] bg-navy p-7 sm:p-9 lg:col-span-4">
+            <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-yellow/15 blur-3xl" />
+            <div className="relative grid gap-8 md:grid-cols-[1fr_auto]">
+              <div>
+                <BlockHead b={excel} dark />
+                <BlockList items={excel.items} dark cols />
               </div>
-              <div className="relative hidden w-60 md:block">
-                <CvPaper className="absolute right-6 top-10 w-52 rotate-6 opacity-60" />
-                <CvPaper className="absolute right-0 top-2 w-52 -rotate-3" />
+              <div className="hidden w-48 self-center md:block" aria-hidden="true">
+                <div className="aspect-video rounded-2xl bg-white/[0.08] p-3 ring-1 ring-white/10">
+                  <div className="flex h-full items-center justify-center rounded-xl bg-navy-dark">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-yellow text-navy-dark">
+                      <Play className="ml-0.5 h-5 w-5 fill-current" />
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-2 text-center text-xs font-semibold text-white/60">Video materi langsung ditonton di web</p>
               </div>
             </div>
           </article>
 
-          {/* stat tiles */}
+          {/* Stat tile */}
           <div className="flex flex-col justify-between rounded-[2rem] bg-brand-yellow p-7 lg:col-span-2">
-            <p className="text-sm font-bold text-navy-dark/70">Pertanyaan interview</p>
-            <p className="mt-6 text-7xl font-extrabold leading-none tracking-tight text-navy-dark">100+</p>
-            <p className="mt-3 font-semibold text-navy-dark">lengkap sama contoh jawaban dan tipsnya</p>
-          </div>
-          <div className="grid grid-cols-2 gap-5 lg:col-span-2">
-            <div className="rounded-[2rem] bg-navy p-6 text-white">
-              <p className="text-5xl font-extrabold text-brand-yellow">2</p>
-              <p className="mt-2 text-sm font-semibold text-white/80">bahasa: Indonesia &amp; Inggris</p>
-            </div>
-            <div className="rounded-[2rem] bg-white p-6 ring-1 ring-navy-100">
-              <p className="text-5xl font-extrabold text-navy">7+</p>
-              <p className="mt-2 text-sm font-semibold text-slate-600">template siap edit</p>
-            </div>
+            <p className="text-sm font-bold text-navy-dark/70">Satu akun buat semuanya</p>
+            <p className="mt-6 text-7xl font-extrabold leading-none tracking-tight text-navy-dark">3</p>
+            <p className="mt-3 font-semibold text-navy-dark">produk belajar, beli sesuai kebutuhan, kebuka di akun yang sama</p>
           </div>
 
-          {/* 02 — navy */}
-          <article className="flex flex-col rounded-[2rem] bg-navy p-7 sm:p-9 lg:col-span-3">
-            <ModuleHead m={interview} dark />
-            <div className="mt-6 rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
-              <p className="text-xs font-bold text-brand-yellow">HR Interview · #1</p>
-              <p className="mt-1 font-semibold text-white">&ldquo;Ceritakan tentang diri Anda.&rdquo;</p>
-              <div className="mt-3 flex gap-1.5">
-                {["S", "T", "A", "R"].map((k) => (
-                  <span key={k} className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-yellow text-xs font-extrabold text-navy-dark">
-                    {k}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <ModuleList items={interview.items} dark />
-            <LearnMore dark />
+          {/* Accounting */}
+          <article className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
+            <BlockHead b={accounting} />
+            <BlockList items={accounting.items} />
           </article>
 
-          {/* 03 — dengan mini status */}
+          {/* Career */}
           <article className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
-            <ModuleHead m={tools} />
+            <BlockHead b={career} />
             <div className="mt-6 flex flex-wrap gap-2">
               {[
                 ["Applied", "bg-sky-50 text-sky-700"],
-                ["Under Review", "bg-yellow-50 text-[#8a6a00]"],
                 ["Interview", "bg-violet-50 text-violet-700"],
                 ["Accepted", "bg-emerald-50 text-emerald-700"],
               ].map(([l, c]) => (
@@ -410,18 +402,33 @@ export function Features() {
                 </span>
               ))}
             </div>
-            <ModuleList items={tools.items} />
-            <LearnMore />
+            <BlockList items={career.items} />
           </article>
 
-          {/* 04 — lebar penuh */}
-          <article className="grid gap-6 rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-6 lg:grid-cols-[1fr_1.4fr] lg:items-center">
-            <div className="flex flex-col">
-              <ModuleHead m={dev} />
-              <LearnMore />
-            </div>
-            <ModuleList items={dev.items} cols />
+          {/* Kelas Interaktif — coming soon */}
+          <article className="relative flex flex-col overflow-hidden rounded-[2rem] bg-navy-dark p-7 text-white sm:p-9 lg:col-span-3">
+            <span className="absolute right-6 top-6 rounded-full bg-brand-yellow px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-navy-dark">Coming Soon</span>
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-brand-yellow">
+              <Video className="h-6 w-6" />
+            </span>
+            <h3 className="mt-5 text-2xl font-extrabold tracking-tight">Kelas Interaktif</h3>
+            <p className="mt-1.5 text-white/70">Kelas live bareng mentor, bisa tanya jawab langsung. Lagi kami siapin, pantau terus ya!</p>
           </article>
+
+          {/* Affiliate */}
+          <article className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-yellow text-navy-dark">
+              <HandCoins className="h-6 w-6" />
+            </span>
+            <h3 className="mt-5 text-2xl font-extrabold tracking-tight text-navy-dark">Affiliate</h3>
+            <p className="mt-1.5 text-slate-500">Bagiin link khusus kamu. Tiap ada yang beli lewat link itu, kamu dapet komisi. Klik, penjualan, dan saldo komisi bisa dipantau dari aplikasi.</p>
+          </article>
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link href="/register" className={buttonClass("navy", "lg", "!h-14 !rounded-2xl !px-7 text-base")}>
+            Daftar Gratis & Lihat Isinya <ArrowRight className="h-5 w-5" />
+          </Link>
         </div>
       </div>
     </section>
@@ -432,12 +439,12 @@ export function Features() {
 /* E. PREVIEW APLIKASI                                                  */
 /* ------------------------------------------------------------------ */
 const CALLOUTS: [LucideIcon, string][] = [
-  [Rocket, "Progress persiapan kerja"],
-  [Briefcase, "Total lamaran kerja"],
-  [CalendarClock, "Jadwal interview"],
-  [ClipboardList, "Checklist persiapan"],
-  [GraduationCap, "Materi yang sudah dipelajari"],
-  [FileText, "Shortcut menuju template"],
+  [Sheet, "Progress belajar Excel"],
+  [Calculator, "Modul & latihan akuntansi"],
+  [Play, "Video materi"],
+  [FileText, "Template siap pakai"],
+  [Briefcase, "Job Tracker & interview"],
+  [HandCoins, "Komisi affiliate"],
 ];
 
 export function AppPreview() {
@@ -448,7 +455,7 @@ export function AppPreview() {
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow dark>Preview Aplikasi</Eyebrow>
           <h2 className="mt-5 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em]">
-            Bukan Sekadar Template, Ini <span className="text-brand-yellow">Career Preparation Workspace</span> Kamu.
+            Satu Aplikasi Buat <span className="text-brand-yellow">Upgrade Skill &amp; Karier</span> Kamu.
           </h2>
         </div>
         <div className="relative mx-auto mt-16 max-w-4xl">

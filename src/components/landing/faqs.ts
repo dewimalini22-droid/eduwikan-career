@@ -1,5 +1,6 @@
 export const FAQS = [
-  ["Apa itu Eduwikan?", "Eduwikan itu tempat belajar online buat upgrade skill kerja. Ada 3 produk: Excel & Template Admin, Accounting & Template Laporan Keuangan, dan Berkas Lengkap Career. Semuanya bisa diakses dari satu akun."],
+  ["Apa itu Eduwikan?", "Eduwikan itu tempat belajar online buat upgrade skill kerja. Ada 3 produk: Excel & Template Admin, Accounting & Template Laporan Keuangan, dan Berkas Lengkap Career. Semuanya ada di 1 aplikasi dan bisa diakses dari satu akun, lengkap sama modul, video, template, Job Tracker, dan fitur affiliate."],
+  ["Ada kelas live-nya nggak?", "Ada, namanya Kelas Interaktif. Saat ini statusnya masih Coming Soon. Follow Instagram @eduwikan.id biar nggak ketinggalan info jadwalnya."],
   ["Kalau aku beli Excel, produk lain ikut kebuka?", "Nggak. Tiap produk dibeli terpisah, jadi kamu cuma bayar yang kamu butuhin. Produk lain tetap kekunci sampai kamu beli juga."],
   ["Bayarnya pakai apa?", "Bisa pakai QRIS, transfer bank lewat Virtual Account, e-wallet (OVO, DANA, ShopeePay, dan lainnya), atau bayar di minimarket. Pembayaran diproses lewat Xendit."],
   ["Setelah bayar, berapa lama produknya kebuka?", "Biasanya cuma beberapa detik setelah pembayaran berhasil, otomatis tanpa nunggu admin. Kalau 10 menit belum kebuka, chat admin di WhatsApp ya."],
