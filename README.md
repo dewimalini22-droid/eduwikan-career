@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eduwikan Career
 
-## Getting Started
+Platform persiapan karier: landing page, aplikasi member (Supabase Auth), dashboard, dokumen karier, Interview Preparation, Job Application Tracker, Career Checklist, My Account, dan Admin Dashboard dengan role-based access.
 
-First, run the development server:
+**Teknologi:** Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Auth, Postgres + RLS, Storage) · TypeScript
+
+## 1. Menyiapkan Supabase
+
+1. Buat project di https://supabase.com.
+2. Buka **SQL Editor**, jalankan isi file berikut secara berurutan:
+   - `supabase/migrations/20261204000000_init.sql` (tabel, fungsi, trigger, RLS, bucket storage)
+   - `supabase/seed.sql` (kategori, daftar dokumen, 6 materi panduan, 32 pertanyaan interview)
+3. **Authentication > URL Configuration**
+   - Site URL: URL website kamu (mis. `https://career.eduwikan.id`, atau `http://localhost:3000` saat development)
+   - Redirect URLs: tambahkan `https://DOMAIN-KAMU/auth/callback` dan `http://localhost:3000/auth/callback`
+4. **Authentication > Sign In / Providers > Email**: pastikan *Confirm email* aktif (verifikasi email).
+5. Disarankan: atur SMTP sendiri (Authentication > Emails > SMTP) agar email verifikasi tidak dibatasi kuota bawaan Supabase.
+
+## 2. Menjalankan secara lokal
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # isi URL, publishable key, secret key
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 3. Membuat admin pertama
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Daftar akun lewat `/register`, verifikasi email, lalu jalankan di SQL Editor:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sql
+update public.user_roles set role = 'admin'
+  where user_id = (select id from auth.users where email = 'EMAIL-ADMIN@contoh.com');
+```
 
-## Learn More
+Login ulang, menu **Admin Dashboard** muncul di sidebar (`/admin`).
 
-To learn more about Next.js, take a look at the following resources:
+## 4. Alur akses member
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- User baru otomatis berstatus **akses belum aktif** (tidak ada akses premium otomatis).
+- Admin mengaktifkan akses di **Admin > Pengguna** (tombol *Aktifkan* atau *Edit* untuk atur paket, masa berlaku, catatan order).
+- Materi, template, pertanyaan interview, tracker, dan checklist hanya bisa dibuka member dengan akses aktif. Ini dijaga oleh RLS di database, bukan hanya di tampilan.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 5. Mengunggah file template
 
-## Deploy on Vercel
+**Admin > Materi & File > Dokumen & File**: unggah DOCX/PDF/PPTX/XLSX dan gambar preview. File disimpan di bucket privat `materials`; member mengunduh lewat signed URL yang berlaku singkat. Bisa juga isi link Google Docs untuk tombol *Open Template*.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 6. Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Paling mudah ke Vercel: import repository, isi environment variable yang sama dengan `.env.local` (`NEXT_PUBLIC_SITE_URL` = domain produksi), lalu deploy.
+
+## Struktur
+
+```
+src/app/                 halaman (landing, auth, dashboard, admin, api)
+src/components/landing   section landing page
+src/components/dashboard shell member, gate akses, dokumen, checklist
+src/components/admin     shell admin & tab pengelolaan konten
+src/lib/                 Supabase client, tipe, konstanta
+src/proxy.ts             refresh sesi + proteksi /dashboard dan /admin
+supabase/                migrasi SQL & seed
+```
+
+## Keamanan
+
+- RLS aktif di semua tabel; member hanya bisa membaca/menulis datanya sendiri.
+- Role disimpan di tabel `user_roles` yang hanya bisa diubah admin.
+- Member tidak bisa mengubah `is_active` atau email di profilnya (trigger).
+- Aksi admin yang butuh hak penuh (tambah/hapus/blokir user) lewat route handler server dengan secret key, setelah memeriksa role admin.
+- Halaman `/admin` dicek di proxy dan di klien; data admin tetap dilindungi RLS.
