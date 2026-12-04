@@ -1,5 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+import { Logo, LogoMark } from "@/components/brand/logo";
 import { SetupNotice } from "@/components/auth/setup-notice";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
@@ -10,6 +10,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/5" />
         <Logo light className="relative" />
         <div className="relative max-w-md">
+          <LogoMark className="mb-8 h-28 w-28 drop-shadow-xl" />
           <h2 className="text-3xl font-extrabold leading-tight">
             Upgrade Your Skills, <span className="text-brand-yellow">Upgrade Your Career.</span>
           </h2>

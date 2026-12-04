@@ -5,6 +5,6 @@ export const SUPABASE_KEY =
   "";
 
 export const isSupabaseConfigured =
-  SUPABASE_URL.startsWith("https://") &&
+  (SUPABASE_URL.startsWith("https://") || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/.test(SUPABASE_URL)) &&
   !SUPABASE_URL.includes("YOUR-PROJECT") &&
   SUPABASE_KEY.length > 20;

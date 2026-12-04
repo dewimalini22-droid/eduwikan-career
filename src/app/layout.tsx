@@ -35,8 +35,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: "Eduwikan Career",
+    images: [{ url: "/logo.png", width: 512, height: 512 }],
   },
-  icons: { icon: "/logo-mark.svg" },
 };
 
 export const viewport: Viewport = {
