@@ -57,3 +57,8 @@ export function videoThumb(url: string | null | undefined): string | null {
 export function SectionIcon({ section, className }: { section: Pick<Category, "slug" | "kind">; className?: string }) {
   return createElement(sectionIcon(section), { className });
 }
+
+/** File di storage ini video (MP4/WebM/MOV)? Kalau bukan, berarti file latihan (mis. Excel) yang nempel di item video. */
+export function isVideoFile(path: string | null | undefined): boolean {
+  return !!path && /\.(mp4|webm|mov|m4v)$/i.test(path);
+}

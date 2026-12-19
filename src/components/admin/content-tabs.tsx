@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNo
 import { Badge, Button, Field, Input, Modal, Select, Spinner, Textarea } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { FILE_TYPE_LABEL, LANGUAGE_LABEL, PRODUCT_META, PRODUCT_ORDER, QUESTION_CATEGORIES } from "@/lib/constants";
+import { isVideoFile } from "@/lib/sections";
 import { createClient } from "@/lib/supabase/client";
 import type { CareerDocument, Category, FileType, InterviewQuestion, LearningMaterial, ProductSlug, QuestionCategory } from "@/lib/types";
 
@@ -130,6 +131,7 @@ export function DocumentsTab() {
     if (!form.title.trim()) return toast.error("Judul wajib diisi.");
     if (file && file.size > MAX_FILE) return toast.error("Ukuran file maksimal 50 MB.");
     if (form.external_url && !/^https:\/\//.test(form.external_url)) return toast.error("Link harus diawali https://");
+    if (form.file_type === "video" && !form.external_url.trim() && file && !isVideoFile(file.name)) return toast.error("Isi dulu link videonya ya. File yang diupload jadi file latihan buat didownload.");
     setSaving(true);
     const supabase = createClient();
     const current = editing !== "new" ? editing : null;
@@ -309,7 +311,7 @@ export function DocumentsTab() {
             </Field>
             <div className="sm:col-span-2">
               {form.file_type === "video" ? (
-                <Field label="Link video" hint="Paling gampang: upload ke YouTube (pilih Unlisted/Tidak publik) atau Google Drive (akses: siapa saja yang punya link), lalu tempel link-nya di sini. Videonya bakal diputar langsung di web.">
+                <Field label="Link video" hint="Paling gampang: upload ke YouTube (pilih Unlisted/Tidak publik) atau Google Drive (akses: siapa saja yang punya link), lalu tempel link-nya di sini. Videonya bakal diputar langsung di web. Mau sekalian kasih file Excel latihan? Upload di kolom file di bawah, nanti muncul tombol Download Excel.">
                   <Input placeholder="https://youtu.be/... atau https://drive.google.com/file/d/..." value={form.external_url} onChange={(e) => setForm({ ...form, external_url: e.target.value })} />
                 </Field>
               ) : (
@@ -320,8 +322,8 @@ export function DocumentsTab() {
             </div>
             <FilePick
               icon={<FileUp className="h-4 w-4" />}
-              label={form.file_type === "video" ? "Atau upload file video (MP4, maks 50 MB)" : "File template (DOCX, PDF, PPTX, XLSX)"}
-              accept={form.file_type === "video" ? "video/mp4,video/webm,.mp4,.webm,.mov" : ".docx,.pdf,.pptx,.xlsx,.doc,.ppt,.xls"}
+              label={form.file_type === "video" ? "File latihan Excel buat didownload member (opsional)" : "File template (DOCX, PDF, PPTX, XLSX)"}
+              accept={form.file_type === "video" ? ".xlsx,.xls,.xlsm,.csv,.pdf,.docx,video/mp4,video/webm,.mp4,.webm,.mov" : ".docx,.pdf,.pptx,.xlsx,.doc,.ppt,.xls"}
               file={file} onPick={setFile} current={editing !== "new" ? editing?.file_path : null} onRemoveCurrent={() => setRemoveFile(true)} removed={removeFile} />
             <FilePick icon={<ImageUp className="h-4 w-4" />} label="Gambar preview (PNG/JPG)" accept="image/png,image/jpeg,image/webp" file={preview} onPick={setPreview} current={editing !== "new" ? editing?.preview_path : null} />
             <label className="flex items-center gap-2 text-sm text-slate-700 sm:col-span-2">
