@@ -4,13 +4,14 @@ import { CheckCircle2, Download, ExternalLink, FileSpreadsheet, FileText, Folder
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AccessBanner, AccessGate } from "@/components/dashboard/access-gate";
 import { useMember } from "@/components/dashboard/member-context";
 import { Badge, Button, EmptyState, PageHeader, Spinner } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { FILE_TYPE_LABEL, LANGUAGE_LABEL } from "@/lib/constants";
 import { logActivity, setCompleted, trackOpen } from "@/lib/progress";
-import { videoEmbedUrl, videoThumb } from "@/lib/sections";
+import { isVideoFile, videoEmbedUrl, videoThumb } from "@/lib/sections";
 import { createClient } from "@/lib/supabase/client";
 import type { CareerDocument, Category, ProductSlug } from "@/lib/types";
 
@@ -62,12 +63,13 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
     if (!doc.file_path) return;
     setBusy(doc.id + "dl");
     const ext = doc.file_path.split(".").pop();
-    const { data, error } = await createClient().storage.from("materials").createSignedUrl(doc.file_path, 120, { download: `${doc.title}.${ext}` });
+    const name = doc.file_type === "video" ? `File latihan - ${doc.title}` : doc.title;
+    const { data, error } = await createClient().storage.from("materials").createSignedUrl(doc.file_path, 120, { download: `${name}.${ext}` });
     setBusy(null);
     if (error || !data) return toast.error("Yah, link download-nya gagal dibuat. " + (error?.message ?? ""));
     window.location.assign(data.signedUrl);
     toast.success("Download dimulai, cek folder unduhanmu ya.");
-    markDone(doc, true);
+    if (doc.file_type !== "video") markDone(doc, true);
     logActivity(user.id, "download", { title: doc.title, id: doc.id });
   }
 
@@ -86,7 +88,7 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
   async function watch(doc: CareerDocument) {
     const embed = videoEmbedUrl(doc.external_url);
     if (embed) setPlayer({ doc, embed });
-    else if (doc.file_path) {
+    else if (doc.file_path && isVideoFile(doc.file_path)) {
       setBusy(doc.id + "play");
       const { data, error } = await createClient().storage.from("materials").createSignedUrl(doc.file_path, 3600);
       setBusy(null);
@@ -141,6 +143,7 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
               const isVideo = d.file_type === "video";
               const linkOnly = !isVideo && !d.file_path && (d.file_type === "link" || d.file_type === "gdocs");
               const thumb = isVideo ? videoThumb(d.external_url) : null;
+              const practiceFile = isVideo && !!d.file_path && !isVideoFile(d.file_path);
               return (
                 <article key={d.id} className="flex flex-col overflow-hidden rounded-2xl border border-navy-100/70 bg-white shadow-soft">
                   <div className="relative flex aspect-[16/10] items-center justify-center bg-light">
@@ -183,9 +186,18 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
                     <h3 className="mt-3 font-bold text-navy-dark">{d.title}</h3>
                     <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-500">{d.description}</p>
                     {available && isVideo ? (
-                      <Button size="sm" variant="navy" className="mt-5" onClick={() => watch(d)} loading={busy === d.id + "play"}>
-                        <Play className="h-4 w-4" /> Tonton Video
-                      </Button>
+                      <div className={`mt-5 grid gap-2 ${practiceFile ? "grid-cols-2" : ""}`}>
+                        {(d.external_url || isVideoFile(d.file_path)) && (
+                          <Button size="sm" variant="navy" className="whitespace-nowrap" onClick={() => watch(d)} loading={busy === d.id + "play"}>
+                            <Play className="h-4 w-4" /> Tonton Video
+                          </Button>
+                        )}
+                        {practiceFile && (
+                          <Button size="sm" variant="outline" className="whitespace-nowrap" onClick={() => download(d)} loading={busy === d.id + "dl"}>
+                            <Download className="h-4 w-4" /> {fileLabel(d.file_path)}
+                          </Button>
+                        )}
+                      </div>
                     ) : available && linkOnly ? (
                       <Button size="sm" variant="navy" className="mt-5" onClick={() => openTemplate(d)}>
                         <ExternalLink className="h-4 w-4" /> Buka Link
@@ -215,14 +227,21 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
         )}
       </AccessGate>
 
-      {player && (
+      {player && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-dark/80 p-4" onClick={() => setPlayer(null)} role="dialog" aria-modal="true" aria-label={player.doc.title}>
           <div className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between gap-3 text-white">
               <p className="truncate font-bold">{player.doc.title}</p>
+              <div className="flex shrink-0 items-center gap-2">
+              {player.doc.file_path && !isVideoFile(player.doc.file_path) && (
+                <Button size="sm" variant="primary" className="whitespace-nowrap" onClick={() => download(player.doc)} loading={busy === player.doc.id + "dl"}>
+                  <Download className="h-4 w-4" /> {fileLabel(player.doc.file_path)}
+                </Button>
+              )}
               <button onClick={() => setPlayer(null)} className="rounded-lg p-1.5 text-white/80 hover:bg-white/10" aria-label="Tutup video">
                 <X className="h-5 w-5" />
               </button>
+              </div>
             </div>
             <div className="aspect-video overflow-hidden rounded-2xl bg-black shadow-card">
               {player.embed ? (
@@ -232,7 +251,8 @@ export function DocumentLibrary({ categorySlug, product = "career", embedded = f
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
@@ -247,4 +267,12 @@ function CategoryPill({ href, active, label }: { href: string; active: boolean; 
       {label}
     </Link>
   );
+}
+
+/** Label tombol download file latihan di item video, sesuai jenis filenya. */
+function fileLabel(path: string | null) {
+  const ext = path?.split(".").pop()?.toLowerCase() ?? "";
+  if (["xlsx", "xls", "xlsm", "csv"].includes(ext)) return "Download Excel";
+  if (ext === "pdf") return "Download PDF";
+  return "Download File";
 }
