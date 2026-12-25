@@ -19,7 +19,7 @@ export const LEARNING_PATHS: Record<ProductSlug, LearningPath> = {
     goal: "Mau jago Excel",
     promise: "Dari belum pernah buka Excel sampai siap ikut tes admin.",
     steps: [
-      { title: "Baca modul dasar", desc: "Kenalan sama sel, rumus, sampai Pivot Table.", icon: BookOpen, href: "/dashboard/excel/excel-modul", sources: [{ kind: "materials", category: "excel-modul", need: "all" }] },
+      { title: "Baca modul dasar", desc: "Kenalan sama sel, rumus, sampai bikin dashboard.", icon: BookOpen, href: "/dashboard/excel/excel-modul", sources: [{ kind: "materials", category: "excel-modul", need: "all" }] },
       { title: "Tonton video rumus dari 0", desc: "Lihat cara pakainya, terus ikutin di Excel kamu.", icon: PlayCircle, href: "/dashboard/excel/excel-video-rumus", sources: [{ kind: "documents", category: "excel-video-rumus", need: "all" }] },
       {
         title: "Praktik kerjaan admin",

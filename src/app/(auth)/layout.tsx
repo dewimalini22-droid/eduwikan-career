@@ -15,7 +15,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             Upgrade Your Skills, <span className="text-brand-yellow">Upgrade Your Career.</span>
           </h2>
           <ul className="mt-8 space-y-4 text-white/85">
-            {["Belajar Excel dari 0 sampai Pivot Table", "Template keuangan & bisnis yang udah otomatis", "CV ATS, contekan interview, dan Job Tracker"].map((t) => (
+            {["Belajar Excel dari 0 sampai bikin dashboard", "Template keuangan & bisnis yang udah otomatis", "CV ATS, contekan interview, dan Job Tracker"].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" /> {t}
               </li>

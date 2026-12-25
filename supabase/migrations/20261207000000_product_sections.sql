@@ -24,7 +24,7 @@ alter table public.career_documents add constraint career_documents_file_type_ch
 -- 2. Bagian-bagian produk (urutan = urutan di menu samping)
 insert into public.material_categories (slug, name, description, kind, icon, sort_order, product) values
   -- Excel & Template Admin
-  ('excel-modul',         'Modul Excel',                 'Belajar Excel pelan-pelan, dari kenalan sama sel sampai Pivot Table.', 'learning', 'GraduationCap', 10, 'excel'),
+  ('excel-modul',         'Modul Excel',                 'Belajar Excel pelan-pelan, dari kenalan sama sel sampai bikin dashboard.', 'learning', 'GraduationCap', 10, 'excel'),
   ('excel-modul-admin',   'Modul Admin',                 'Praktik kerjaan admin kantor pakai Excel: absensi, stok, laporan.',  'learning', 'Briefcase',     11, 'excel'),
   ('excel-video-rumus',   'Video Excel Rumus dari 0',    'Nonton dan praktik rumus Excel dari yang paling dasar.',             'document', 'PlayCircle',    12, 'excel'),
   ('excel-video-tes',     'Video Excel Tes Admin',       'Pembahasan soal tes Excel yang sering keluar pas rekrutmen admin.',  'document', 'PlayCircle',    13, 'excel'),

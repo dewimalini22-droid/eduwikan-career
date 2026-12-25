@@ -77,7 +77,7 @@ function CvPaper({ className = "" }: { className?: string }) {
   );
 }
 
-const MARQUEE = ["Excel dari 0", "VLOOKUP & Pivot", "Template Laporan Keuangan", "Jurnal Otomatis", "CV ATS", "Cover Letter", "100+ Pertanyaan Interview", "Job Tracker", "Arus Kas UMKM"];
+const MARQUEE = ["Excel dari 0", "VLOOKUP & Pivot", "Dashboard Excel", "Template Laporan Keuangan", "Jurnal Otomatis", "CV ATS", "Cover Letter", "100+ Pertanyaan Interview", "Job Tracker", "Arus Kas UMKM"];
 
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE];
