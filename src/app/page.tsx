@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/landing/navbar";
-import { AppPreview, Audience, FAQS, Faq, Features, FinalCta, Footer, Hero, HowItWorks, ProblemSolution, Products } from "@/components/landing/sections";
+import { AppPreview, Audience, FAQS, Faq, Features, FinalCta, Footer, Hero, HowItWorks, LearningPathSection, ProblemSolution, Products } from "@/components/landing/sections";
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/supabase/env";
 import type { Product } from "@/lib/types";
@@ -43,6 +43,7 @@ export default async function HomePage() {
         <Hero />
         <Products products={products} />
         <ProblemSolution />
+        <LearningPathSection products={products} />
         <Features />
         <AppPreview />
         <HowItWorks />

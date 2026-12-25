@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 
-/** Render markdown sederhana (## judul, - list, **tebal**) tanpa HTML mentah. */
+/** Render markdown sederhana (## judul, - list, **tebal**, `rumus`) tanpa HTML mentah. */
 export function SimpleMarkdown({ text }: { text: string }) {
   const blocks: ReactNode[] = [];
   let list: string[] = [];
@@ -29,7 +29,7 @@ export function SimpleMarkdown({ text }: { text: string }) {
 }
 
 function inline(s: string) {
-  return s.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : <Fragment key={i}>{part}</Fragment>,
+  return s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part.length > 2 && part.startsWith("`") && part.endsWith("`") ? <code key={i} className="rounded bg-light px-1.5 py-0.5 text-[0.92em] font-semibold text-navy">{part.slice(1, -1)}</code> : <Fragment key={i}>{part}</Fragment>,
   );
 }

@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/logo";
 const NAV = [
   { href: "#beranda", label: "Beranda" },
   { href: "#produk", label: "Produk" },
+  { href: "#peta-belajar", label: "Peta Belajar" },
   { href: "#materi", label: "Fitur" },
   { href: "#tentang", label: "Tentang Kami" },
   { href: "#faq", label: "FAQ" },

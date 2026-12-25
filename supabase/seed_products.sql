@@ -6,7 +6,7 @@
 -- =====================================================================
 
 insert into public.material_categories (slug, name, description, kind, icon, sort_order, product) values
-  ('excel-modul', 'Modul Excel', 'Belajar Excel pelan-pelan, dari kenalan sama sel sampai Pivot Table.', 'learning', 'GraduationCap', 10, 'excel'),
+  ('excel-modul', 'Modul Excel', 'Belajar Excel pelan-pelan, dari kenalan sama sel sampai bikin dashboard.', 'learning', 'GraduationCap', 10, 'excel'),
   ('excel-file', 'Template Admin', 'Template kerja admin yang tinggal dipakai.', 'document', 'FileSpreadsheet', 11, 'excel'),
   ('akuntansi-jasa', 'Modul Akuntansi Jasa', 'Siklus akuntansi perusahaan jasa dari jurnal sampai laporan.', 'learning', 'GraduationCap', 20, 'accounting'),
   ('accounting-template', 'Template Laporan Keuangan & UMKM', 'Template jurnal sampai laporan keuangan yang udah otomatis.', 'document', 'FileSpreadsheet', 21, 'accounting')

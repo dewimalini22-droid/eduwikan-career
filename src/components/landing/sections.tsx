@@ -33,6 +33,7 @@ import { CONTACT, PRODUCT_META, PRODUCT_ORDER, formatRupiah } from "@/lib/consta
 import type { Product } from "@/lib/types";
 import { DashboardMockup } from "./dashboard-mockup";
 import { FAQS } from "./faqs";
+import { LearningPathTabs } from "./learning-path";
 
 export { FAQS };
 
@@ -76,7 +77,7 @@ function CvPaper({ className = "" }: { className?: string }) {
   );
 }
 
-const MARQUEE = ["Excel dari 0", "VLOOKUP & Pivot", "Template Laporan Keuangan", "Jurnal Otomatis", "CV ATS", "Cover Letter", "100+ Pertanyaan Interview", "Job Tracker", "Arus Kas UMKM"];
+const MARQUEE = ["Excel dari 0", "VLOOKUP & Pivot", "Dashboard Excel", "Template Laporan Keuangan", "Jurnal Otomatis", "CV ATS", "Cover Letter", "100+ Pertanyaan Interview", "Job Tracker", "Arus Kas UMKM"];
 
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE];
@@ -287,6 +288,21 @@ export function ProblemSolution() {
 }
 
 /* ------------------------------------------------------------------ */
+/* PETA BELAJAR — pilih tujuan, lihat langkahnya                        */
+/* ------------------------------------------------------------------ */
+export function LearningPathSection({ products = [] }: { products?: Product[] }) {
+  return (
+    <section id="peta-belajar" className="bg-light py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <Eyebrow>Peta Belajar</Eyebrow>
+        <h2 className="mt-5 max-w-2xl text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-navy-dark">Pilih Tujuanmu, Ikutin Langkahnya</h2>
+        <LearningPathTabs products={products} />
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* D. SEMUA DALAM 1 APLIKASI — bento grid                               */
 /* ------------------------------------------------------------------ */
 type AppBlock = { icon: LucideIcon; tag: string; title: string; desc: string; items: string[] };
@@ -343,7 +359,7 @@ function BlockHead({ b, dark = false, yellow = false }: { b: AppBlock; dark?: bo
 export function Features() {
   const { excel, accounting, career } = BLOCKS;
   return (
-    <section id="materi" className="bg-light py-24 lg:py-32">
+    <section id="materi" className="bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -383,13 +399,13 @@ export function Features() {
           </div>
 
           {/* Accounting */}
-          <article className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
+          <article className="flex flex-col rounded-[2rem] bg-light p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
             <BlockHead b={accounting} />
             <BlockList items={accounting.items} />
           </article>
 
           {/* Career */}
-          <article className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
+          <article className="flex flex-col rounded-[2rem] bg-light p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
             <BlockHead b={career} />
             <div className="mt-6 flex flex-wrap gap-2">
               {[
@@ -416,7 +432,7 @@ export function Features() {
           </article>
 
           {/* Affiliate */}
-          <article className="flex flex-col rounded-[2rem] bg-white p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
+          <article className="flex flex-col rounded-[2rem] bg-light p-7 ring-1 ring-navy-100 sm:p-9 lg:col-span-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-yellow text-navy-dark">
               <HandCoins className="h-6 w-6" />
             </span>
@@ -628,6 +644,7 @@ export function Footer() {
             {[
               ["#beranda", "Beranda"],
               ["#produk", "Produk"],
+              ["#peta-belajar", "Peta Belajar"],
               ["#fitur", "Fitur"],
               ["#tentang", "Tentang Kami"],
               ["#faq", "FAQ"],
