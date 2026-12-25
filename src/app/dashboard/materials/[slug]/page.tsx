@@ -78,10 +78,11 @@ export default function MaterialDetailPage() {
             {item.summary && <p className="mt-2 text-slate-500">{item.summary}</p>}
             <hr className="my-6 border-navy-100/70" />
             <SimpleMarkdown text={item.content} />
-            <div className="mt-10 flex justify-end">
+            <div className="mt-10 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button variant={done ? "outline" : "primary"} onClick={toggle} loading={saving}>
                 <CheckCircle2 className="h-4 w-4" /> {done ? "Sudah selesai (batalkan)" : "Tandai Selesai"}
               </Button>
+              {done && <ButtonLink href="/dashboard">Lanjut ke langkah berikutnya</ButtonLink>}
             </div>
           </Card>
         )}

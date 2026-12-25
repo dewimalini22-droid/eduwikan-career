@@ -2,6 +2,7 @@
 
 import { BookOpen } from "lucide-react";
 import { useEffect, useState } from "react";
+import { MemberLearningPath } from "@/components/dashboard/learning-path";
 import { useMember } from "@/components/dashboard/member-context";
 import { ProductCards } from "@/components/dashboard/product-cards";
 import { Card } from "@/components/ui/primitives";
@@ -50,6 +51,9 @@ export default function DashboardHome() {
         </p>
       </div>
 
+      <MemberLearningPath />
+
+      <h2 className="mb-4 mt-10 text-lg font-extrabold text-navy-dark">Produk Eduwikan</h2>
       <ProductCards />
 
       <Card className="mt-8 p-6">
